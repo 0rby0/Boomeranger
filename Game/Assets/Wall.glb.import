@@ -3,13 +3,13 @@
 importer="ArrayMesh"
 importer_version=1
 type="ArrayMesh"
-uid="uid://craokoh0jt83k"
-path="res://.godot/imported/The_Cube.fbx-7f48cd8d42b9e8fd66e002954cbe18e0.res"
+uid="uid://eqjefuxdblqu"
+path="res://.godot/imported/Wall.glb-a8e0409fca309899dfccb82ae534b6ab.res"
 
 [deps]
 
-source_file="res://Assets/The_Cube.fbx"
-dest_files=["res://.godot/imported/The_Cube.fbx-7f48cd8d42b9e8fd66e002954cbe18e0.res"]
+source_file="res://Assets/Wall.glb"
+dest_files=["res://.godot/imported/Wall.glb-a8e0409fca309899dfccb82ae534b6ab.res"]
 
 [params]
 
@@ -33,7 +33,7 @@ meshes/force_disable_compression=false
 skins/use_named_skins=true
 animation/import=true
 animation/fps=30
-animation/trimming=true
+animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
@@ -41,7 +41,6 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={}
-fbx/importer=0
-fbx/allow_geometry_helper_nodes=false
-fbx/embedded_image_handling=1
-fbx/naming_version=2
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

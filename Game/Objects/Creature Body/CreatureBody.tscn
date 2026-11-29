@@ -14,6 +14,8 @@ background_color = Color(0.7254902, 0.9843137, 1, 1)
 background_energy_multiplier = 0.75
 ambient_light_source = 2
 ambient_light_color = Color(0.75202155, 0.6536889, 0.41345587, 1)
+ssao_enabled = true
+ssao_intensity = 5.0
 
 [node name="Creature Body" type="CharacterBody3D" unique_id=746867762]
 script = ExtResource("1_6320f")

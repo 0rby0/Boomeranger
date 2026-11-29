@@ -13,20 +13,20 @@ namespace Boomeranger
 
 		public readonly record struct _tilePaths(string modelpath, string texturepath);
 
-		private Dictionary<Tile, _tilePaths> _tileDetails = new()
+		private static Dictionary<Tile, _tilePaths> _tileDetails = new()
 		{
 			[Tile.Ground] = new _tilePaths (
-				modelpath: "res://Assets/The_Cube.glb",
+				modelpath: "res://Assets/Floor.glb",
 				texturepath: "res://Assets/No_Texture.png"
 				),
 
 			[Tile.Wall] = new _tilePaths (
-				modelpath: "res://Assets/The_Cube.glb",
+				modelpath: "res://Assets/Wall.glb",
 				texturepath: "res://Assets/No_Texture.png"
 				),
 		};
 
-		public Dictionary<Tile, _tilePaths> TileDetails { get => _tileDetails; }
+		public static Dictionary<Tile, _tilePaths> TileDetails { get => _tileDetails; }
 
 	}
 }

@@ -35,7 +35,7 @@ namespace Boomeranger
 
 			if (parts.Length != 2 ||
 				!float.TryParse(parts[0], NumberStyles.Float, CultureInfo.InvariantCulture, out float x) ||
-				!float.TryParse(parts[0], NumberStyles.Float, CultureInfo.InvariantCulture, out float y))
+				!float.TryParse(parts[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float y))
 			{
 				throw new JsonException($"Invalid Vector2 format: '{raw}'.");
 			}
