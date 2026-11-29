@@ -9,7 +9,6 @@ Intractable Objects
 	• Items
 	• XP
 	• Stations
-Hub World
 Pause Menus
 	• Guides
 	• Upgrade Tree
