@@ -46,7 +46,7 @@ namespace Boomeranger
 			}
 
 			// Place the player in the world at 0,0
-			CharacterBody3D creature = (CharacterBody3D)(GD.Load<PackedScene>("res://Objects/Creature Body/CreatureBody.tscn")).Instantiate();
+			CharacterBody3D creature = (CharacterBody3D)(GD.Load<PackedScene>("res://Objects/Bodies/Creature Body/CreatureBody.tscn")).Instantiate();
 			BoomerangerController playerController = new BoomerangerController();
 			((CreatureBody)creature).SetController(playerController);
 			parent.CallDeferred("add_child", creature);

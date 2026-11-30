@@ -33,6 +33,20 @@ namespace Boomeranger
         private float _speed = 1.0f;
         public override void _Process(double delta)
         {
+            // Handle Aiming
+            Vector2 mousePos = _body.GetViewport().GetMousePosition();
+            Vector3 rayOrigin = _body.GetNode<Camera3D>("Creature Camera").ProjectRayOrigin(mousePos);
+            Vector3 rayDirection = _body.GetNode<Camera3D>("Creature Camera").ProjectRayNormal(mousePos);
+
+            Plane plane = new Plane(Vector3.Up, _body.GlobalPosition.Y);
+            Vector3? hit = plane.IntersectsRay(rayOrigin, rayDirection);
+
+            if (hit is not null)
+            {
+                Vector3 confirmedHit = (Vector3)hit;
+                _body.GetNode<Marker3D>("Aim Pivot").LookAt(confirmedHit, Vector3.Up);
+            }
+
             // Handle 2D movement
             Vector3 velocity = new();
 
