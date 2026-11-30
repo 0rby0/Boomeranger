@@ -56,7 +56,10 @@ namespace Boomeranger
                 velocity.X += _speed;
             }
 
-            velocity.Y -= 0.1f;
+            if (!_body.IsOnFloor())
+            {
+                velocity.Y -= 0.1f;
+            }
 
             _body.MoveAndCollide(velocity);
         }

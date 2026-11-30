@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://bqakx5ymjwld2" path="res://Objects/Creature Body/CreatureBody.cs" id="1_6320f"]
 [ext_resource type="Texture2D" uid="uid://b88lpxv6pf82f" path="res://Assets/Boomeranger - Clothed.png" id="2_7j1sw"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_6320f"]
-size = Vector3(0.3, 0.75, 0.3)
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7j1sw"]
+radius = 0.2
+height = 0.75
 
 [sub_resource type="Environment" id="Environment_6320f"]
 background_mode = 1
@@ -25,8 +26,8 @@ texture_filter = 0
 texture = ExtResource("2_7j1sw")
 
 [node name="Hitbox" type="CollisionShape3D" parent="." unique_id=754610627]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03173828, 0.034606934, -0.0048828125)
-shape = SubResource("BoxShape3D_6320f")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03173828, 0.0014038086, -0.0048828125)
+shape = SubResource("CapsuleShape3D_7j1sw")
 
 [node name="Creature Camera" type="Camera3D" parent="." unique_id=591512814]
 transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 1.5, 2.3)

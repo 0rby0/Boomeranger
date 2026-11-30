@@ -22,7 +22,7 @@ namespace Boomeranger
 
 			[Tile.Wall] = new _tilePaths (
 				modelpath: "res://Assets/Wall.glb",
-				texturepath: "res://Assets/No_Texture.png"
+				texturepath: "res://Assets/Wall_Texture.png"
 				),
 		};
 

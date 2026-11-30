@@ -7,8 +7,8 @@ namespace Boomeranger
 		// Set the hitbox size when created
 		public override void _Ready()
 		{
-			// Get the hitbox shape node
-			CollisionShape3D node = GetNode<CollisionShape3D>("Hitbox/Shape");
+            // Get the hitbox shape node
+            CollisionShape3D node = GetNode<CollisionShape3D>("Hitbox/Shape");
 
 			// Create a new shape and attach it to the hitbox
             BoxShape3D hitboxShape = new BoxShape3D();

@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" uid="uid://d0t04iepqhn87" path="res://Objects/Tile/TileSettings.cs" id="1_rltd0"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_g502w"]
+[sub_resource type="BoxMesh" id="BoxMesh_wbcmx"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_um6h4"]
 
 [node name="Tile" type="MeshInstance3D" unique_id=1323242374]
-mesh = SubResource("BoxMesh_g502w")
+mesh = SubResource("BoxMesh_wbcmx")
 script = ExtResource("1_rltd0")
 
 [node name="Hitbox" type="StaticBody3D" parent="." unique_id=264376140]
