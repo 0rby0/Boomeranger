@@ -1,16 +1,10 @@
 [gd_scene format=3 uid="uid://dqcvqhk8mcgtu"]
 
-[ext_resource type="Script" uid="uid://d0t04iepqhn87" path="res://Objects/Tile/TileSettings.cs" id="1_rltd0"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_um6h4"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_wbcmx"]
+[node name="Tile" type="Sprite2D" unique_id=1423428696]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_um6h4"]
+[node name="Hitbox" type="StaticBody2D" parent="." unique_id=772430736]
 
-[node name="Tile" type="MeshInstance3D" unique_id=1323242374]
-mesh = SubResource("BoxMesh_wbcmx")
-script = ExtResource("1_rltd0")
-
-[node name="Hitbox" type="StaticBody3D" parent="." unique_id=264376140]
-
-[node name="Shape" type="CollisionShape3D" parent="Hitbox" unique_id=1369525914]
-shape = SubResource("BoxShape3D_um6h4")
+[node name="Shape" type="CollisionShape2D" parent="Hitbox" unique_id=1034441919]
+shape = SubResource("RectangleShape2D_um6h4")

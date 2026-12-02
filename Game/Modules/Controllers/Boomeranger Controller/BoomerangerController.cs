@@ -28,36 +28,47 @@ namespace Boomeranger
 
         public int StrengthStat { get => _strength; set => _strength = value; }
 
+        private Marker2D _aimer;
+        public override void _Ready()
+        {
+            // Create the aiming component
+            _aimer = new Marker2D();
+            _body.CallDeferred("add_child", _aimer);
+
+            Marker2D _aimingDirection = new Marker2D
+            {
+                Position = new Vector2(50, 0)
+            };
+            _aimer.CallDeferred("add_child", _aimingDirection);
+
+            Sprite2D _sprite = new Sprite2D
+            {
+                Texture = GD.Load<Texture2D>("res://Assets/Concept Boomerang.png")
+            };
+
+            _sprite.Scale = new Vector2(25.0f / _sprite.Texture.GetWidth(), 25.0f / _sprite.Texture.GetHeight());
+
+            _aimingDirection.CallDeferred("add_child", _sprite);
+        }
 
         // Player Input Handling
         private float _speed = 1.0f;
         public override void _Process(double delta)
         {
-            // Handle Aiming
-            Vector2 mousePos = _body.GetViewport().GetMousePosition();
-            Vector3 rayOrigin = _body.GetNode<Camera3D>("Creature Camera").ProjectRayOrigin(mousePos);
-            Vector3 rayDirection = _body.GetNode<Camera3D>("Creature Camera").ProjectRayNormal(mousePos);
-
-            Plane plane = new Plane(Vector3.Up, _body.GlobalPosition.Y);
-            Vector3? hit = plane.IntersectsRay(rayOrigin, rayDirection);
-
-            if (hit is not null)
-            {
-                Vector3 confirmedHit = (Vector3)hit;
-                _body.GetNode<Marker3D>("Aim Pivot").LookAt(confirmedHit, Vector3.Up);
-            }
-
+            // Turn the aimer to the mouse
+            _aimer.LookAt(GetGlobalMousePosition());
+            
             // Handle 2D movement
-            Vector3 velocity = new();
+            Vector2 velocity = new();
 
             if (Input.IsActionPressed("ui_up"))
             {
-                velocity.Z -= _speed;
+                velocity.Y -= _speed;
             }
 
             if (Input.IsActionPressed("ui_down"))
             {
-                velocity.Z += _speed;
+                velocity.Y += _speed;
             }
 
             if (Input.IsActionPressed("ui_left"))
@@ -68,11 +79,6 @@ namespace Boomeranger
             if (Input.IsActionPressed("ui_right"))
             {
                 velocity.X += _speed;
-            }
-
-            if (!_body.IsOnFloor())
-            {
-                velocity.Y -= 0.1f;
             }
 
             _body.MoveAndCollide(velocity);

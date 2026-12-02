@@ -1,46 +1,17 @@
 [gd_scene format=3 uid="uid://bt5uxn7cmwen5"]
 
 [ext_resource type="Script" uid="uid://bqakx5ymjwld2" path="res://Objects/Bodies/CreatureBody.cs" id="1_6320f"]
-[ext_resource type="Texture2D" uid="uid://b88lpxv6pf82f" path="res://Assets/Boomeranger - Clothed.png" id="2_7j1sw"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7j1sw"]
-radius = 0.2
-height = 0.75
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8aom2"]
+size = Vector2(75, 75)
 
-[sub_resource type="Environment" id="Environment_6320f"]
-background_mode = 1
-background_color = Color(0.7254902, 0.9843137, 1, 1)
-background_energy_multiplier = 0.75
-ambient_light_source = 2
-ambient_light_color = Color(0.75202155, 0.6536889, 0.41345587, 1)
-ssao_enabled = true
-ssao_intensity = 5.0
-
-[sub_resource type="TorusMesh" id="TorusMesh_ee6vu"]
-inner_radius = 0.093
-outer_radius = 0.165
-
-[node name="Creature Body" type="CharacterBody3D" unique_id=746867762]
+[node name="Creature Body" type="CharacterBody2D" unique_id=832408392]
 script = ExtResource("1_6320f")
 
-[node name="TEMP Sprite" type="Sprite3D" parent="." unique_id=1777704576]
-transform = Transform3D(0.1, 0, 0, 0, 0.09659258, 0.025881905, 0, -0.025881905, 0.09659258, 0, 0, 0)
-double_sided = false
-texture_filter = 0
-texture = ExtResource("2_7j1sw")
+[node name="TEMP Sprite" type="Sprite2D" parent="." unique_id=2116568951]
 
-[node name="Hitbox" type="CollisionShape3D" parent="." unique_id=754610627]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03173828, 0.0014038086, -0.0048828125)
-shape = SubResource("CapsuleShape3D_7j1sw")
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1032421734]
+shape = SubResource("RectangleShape2D_8aom2")
 
-[node name="Creature Camera" type="Camera3D" parent="." unique_id=591512814]
-transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 1.5, 2.3)
-environment = SubResource("Environment_6320f")
-
-[node name="Aim Pivot" type="Marker3D" parent="." unique_id=308528994]
-
-[node name="Aim Pointer" type="Marker3D" parent="Aim Pivot" unique_id=50847083]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Aim Pivot/Aim Pointer" unique_id=363184561]
-mesh = SubResource("TorusMesh_ee6vu")
+[node name="Creature Camera" type="Camera2D" parent="." unique_id=456532407]
+zoom = Vector2(2.5, 2.5)

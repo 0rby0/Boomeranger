@@ -11,19 +11,19 @@ namespace Boomeranger
 			Wall
 		}
 
-		public readonly record struct _tilePaths(string modelpath, string texturepath);
+		public readonly record struct _tilePaths(string texturepath, bool canwalk);
 
 		private static Dictionary<Tile, _tilePaths> _tileDetails = new()
 		{
 			[Tile.Ground] = new _tilePaths (
-				modelpath: "res://Assets/Floor.glb",
-				texturepath: "res://Assets/No_Texture.png"
+				texturepath: "res://Assets/Floor.png",
+				canwalk: true
 				),
 
 			[Tile.Wall] = new _tilePaths (
-				modelpath: "res://Assets/Wall.glb",
-				texturepath: "res://Assets/Wall_Texture.png"
-				),
+				texturepath: "res://Assets/Wall.png",
+                canwalk: false
+                ),
 		};
 
 		public static Dictionary<Tile, _tilePaths> TileDetails { get => _tileDetails; }

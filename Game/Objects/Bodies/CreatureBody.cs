@@ -2,7 +2,7 @@ using Godot;
 
 namespace Boomeranger
 {
-	public partial class CreatureBody : CharacterBody3D
+	public partial class CreatureBody : CharacterBody2D
 	{
 		private bool _isAssigned = false;
 
