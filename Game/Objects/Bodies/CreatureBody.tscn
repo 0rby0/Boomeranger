@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bt5uxn7cmwen5"]
 
-[ext_resource type="Script" uid="uid://bqakx5ymjwld2" path="res://Objects/Bodies/CreatureBody.cs" id="1_6320f"]
+[ext_resource type="Script" uid="uid://bqakx5ymjwld2" path="res://Objects/Bodies/CreatureBody.cs" id="1_bnrpn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8aom2"]
-size = Vector2(75, 75)
+size = Vector2(68.95, 75)
 
 [node name="Creature Body" type="CharacterBody2D" unique_id=832408392]
-script = ExtResource("1_6320f")
+script = ExtResource("1_bnrpn")
 
 [node name="TEMP Sprite" type="Sprite2D" parent="." unique_id=2116568951]
 
@@ -14,4 +14,4 @@ script = ExtResource("1_6320f")
 shape = SubResource("RectangleShape2D_8aom2")
 
 [node name="Creature Camera" type="Camera2D" parent="." unique_id=456532407]
-zoom = Vector2(2.5, 2.5)
+zoom = Vector2(1.75, 1.75)

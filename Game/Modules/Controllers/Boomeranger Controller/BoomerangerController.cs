@@ -29,54 +29,73 @@ namespace Boomeranger
         public int StrengthStat { get => _strength; set => _strength = value; }
 
         private Marker2D _aimer;
+        private Marker2D _hand;
         public override void _Ready()
         {
             // Create the aiming component
             _aimer = new Marker2D();
             _body.CallDeferred("add_child", _aimer);
 
-            Marker2D _aimingDirection = new Marker2D
+            _hand = new Marker2D
             {
                 Position = new Vector2(50, 0)
             };
-            _aimer.CallDeferred("add_child", _aimingDirection);
+            _aimer.CallDeferred("add_child", _hand);
 
             Sprite2D _sprite = new Sprite2D
             {
                 Texture = GD.Load<Texture2D>("res://Assets/Concept Boomerang.png")
             };
 
-            _sprite.Scale = new Vector2(25.0f / _sprite.Texture.GetWidth(), 25.0f / _sprite.Texture.GetHeight());
+            _sprite.Scale = new Vector2(30.0f / _sprite.Texture.GetWidth(), 30.0f / _sprite.Texture.GetHeight());
 
-            _aimingDirection.CallDeferred("add_child", _sprite);
+            _hand.CallDeferred("add_child", _sprite);
         }
 
         // Player Input Handling
         private float _speed = 1.0f;
         public override void _Process(double delta)
         {
+            // Fire a boomerang
+            if (Input.IsActionJustPressed("Fire Projectile"))
+            {
+                // Load a blank creature body
+                CreatureBody boomerang = (CreatureBody)GD.Load<PackedScene>("res://Objects/Bodies/CreatureBody.tscn").Instantiate();
+
+                // Set it's sprite to the boomerang
+                Sprite2D sprite = boomerang.GetNode<Sprite2D>("TEMP Sprite");
+                sprite.Texture = GD.Load<Texture2D>("res://Assets/Concept Boomerang.png");
+
+                // Place it at the player's hand and then seperate it into the world
+                _hand.CallDeferred("add_child", boomerang);
+                boomerang.CallDeferred("reparent", GetParent().GetParent());
+
+                // Create a new boomerang controller and set it in the body
+                BoomerangController controller = new BoomerangController(speedMult: 1, sizeMult: 1, direction: _aimer.Rotation);
+                boomerang.SetController(controller: controller, entityScale: 35.0f);
+            }
+
+
             // Turn the aimer to the mouse
             _aimer.LookAt(GetGlobalMousePosition());
             
+
             // Handle 2D movement
             Vector2 velocity = new();
 
-            if (Input.IsActionPressed("ui_up"))
+            if (Input.IsActionPressed("Move Up"))
             {
                 velocity.Y -= _speed;
             }
-
-            if (Input.IsActionPressed("ui_down"))
+            if (Input.IsActionPressed("Move Down"))
             {
                 velocity.Y += _speed;
             }
-
-            if (Input.IsActionPressed("ui_left"))
+            if (Input.IsActionPressed("Move Left"))
             {
                 velocity.X -= _speed;
             }
-
-            if (Input.IsActionPressed("ui_right"))
+            if (Input.IsActionPressed("Move Right"))
             {
                 velocity.X += _speed;
             }

@@ -3,6 +3,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_um6h4"]
 
 [node name="Tile" type="Sprite2D" unique_id=1423428696]
+scale = Vector2(0.073, 0.073)
 
 [node name="Hitbox" type="StaticBody2D" parent="." unique_id=772430736]
 

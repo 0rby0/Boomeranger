@@ -10,6 +10,8 @@ namespace Boomeranger
         private float _rotation;
         private Vector2 _velocity = new();
 
+        private Sprite2D _sprite;
+
         // Take a body to control, speed, size, and direction when creating a new bullet
         public BoomerangController(float speedMult = 1.0f, float sizeMult = 1.0f, float direction = 0.0f)
         {
@@ -37,6 +39,13 @@ namespace Boomeranger
             // Multiply the entire thing by the speed the bullet should be moving
             _velocity.X = velNorm.X * _speedMult;
             _velocity.Y = velNorm.Y * _speedMult;
+
+            _sprite = _body.GetNode<Sprite2D>("TEMP Sprite");
+        }
+        
+        public override void _Process(double delta)
+        {
+            _sprite.Rotation += 0.1f;
 
             _body.MoveAndCollide(_velocity);
         }
