@@ -1,9 +1,5 @@
-Entity Controllers
-	• Projectiles
-		◦ Boomerang
 Entity Generation
 	• Projectile Throwing
-		◦ Boomerang Throwing
 		◦ Bullet Shooting
 Intractable Objects
 	• Items
