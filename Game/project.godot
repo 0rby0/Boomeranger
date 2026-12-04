@@ -565,6 +565,13 @@ Dash={
 
 joypads/ignore_joypad_on_unfocused_application=true
 
+[layer_names]
+
+2d_physics/layer_1="Player"
+2d_physics/layer_2="Creature"
+2d_physics/layer_3="Projectile"
+2d_physics/layer_4="Obstacle"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

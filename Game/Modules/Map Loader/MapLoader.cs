@@ -23,9 +23,19 @@ namespace Boomeranger
 				tile.Texture = GD.Load<Texture2D>(Tiles.TileDetails[map[position]].texturepath);
                 tile.Scale = new Vector2(75.0f / tile.Texture.GetWidth(), 75.0f / tile.Texture.GetHeight());
 
-				CollisionShape2D hitbox = tile.GetNode<CollisionShape2D>("Hitbox/Shape");
-				hitbox.Disabled = Tiles.TileDetails[map[position]].canwalk;
-				RectangleShape2D shape = (RectangleShape2D)hitbox.Shape;
+				// Get the hitbox shape
+				StaticBody2D hitbox = tile.GetNode<StaticBody2D>("Hitbox");
+                CollisionShape2D hitboxShape = hitbox.GetNode<CollisionShape2D>("Shape");
+
+				// Make walkable tiles walkable
+				hitboxShape.Disabled = Tiles.TileDetails[map[position]].canwalk;
+
+				// Set the collision layers and masks
+				Collision.SetCollisionLayer(hitbox, [Collision.Layer.Obstacle]);
+				Collision.SetCollisionMask(hitbox, [Collision.Layer.Player, Collision.Layer.Creature, Collision.Layer.Projectile]);
+
+				// Create and assign a new shape
+				RectangleShape2D shape = (RectangleShape2D)hitboxShape.Shape;
 				shape.Size = new Vector2(tile.Texture.GetWidth(), tile.Texture.GetHeight());
 
                 mapNode.CallDeferred("add_child", tile);

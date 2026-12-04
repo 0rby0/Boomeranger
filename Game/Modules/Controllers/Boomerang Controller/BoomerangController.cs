@@ -23,6 +23,10 @@ namespace Boomeranger
         // Bullet Movement Handler
         public override void _Ready()
         {
+            // Set collision layer and check layers
+            Collision.SetCollisionLayer(_body, [Collision.Layer.Projectile]);
+            Collision.SetCollisionMask(_body, [Collision.Layer.Creature, Collision.Layer.Obstacle]);
+
             // Make the bullet the correct scale
             _body.Scale = new Vector2(_sizeMult, _sizeMult);
 
@@ -47,7 +51,11 @@ namespace Boomeranger
         {
             _sprite.Rotation += 0.1f;
 
-            _body.MoveAndCollide(_velocity);
+            KinematicCollision2D collision = _body.MoveAndCollide(_velocity);
+            if (collision is not null)
+            {
+                _velocity = _velocity.Bounce(collision.GetNormal());
+            }
         }
 
     }

@@ -6,6 +6,8 @@
 scale = Vector2(0.073, 0.073)
 
 [node name="Hitbox" type="StaticBody2D" parent="." unique_id=772430736]
+collision_layer = 0
+collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Hitbox" unique_id=1034441919]
 shape = SubResource("RectangleShape2D_um6h4")

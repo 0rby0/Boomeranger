@@ -32,6 +32,10 @@ namespace Boomeranger
         private Marker2D _hand;
         public override void _Ready()
         {
+            // Set the collision layer
+            Collision.SetCollisionLayer(_body, [Collision.Layer.Player]);
+            Collision.SetCollisionMask(_body, [Collision.Layer.Creature, Collision.Layer.Obstacle]);
+
             // Create the aiming component
             _aimer = new Marker2D();
             _body.CallDeferred("add_child", _aimer);
