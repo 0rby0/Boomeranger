@@ -44,7 +44,7 @@ namespace Boomeranger
             _velocity.X = velNorm.X * _speedMult;
             _velocity.Y = velNorm.Y * _speedMult;
 
-            _sprite = _body.GetNode<Sprite2D>("TEMP Sprite");
+            _sprite = _body.GetNode<Sprite2D>("Sprite");
         }
         
         public override void _Process(double delta)

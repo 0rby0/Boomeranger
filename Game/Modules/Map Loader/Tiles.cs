@@ -16,12 +16,12 @@ namespace Boomeranger
 		private static Dictionary<Tile, _tilePaths> _tileDetails = new()
 		{
 			[Tile.Ground] = new _tilePaths (
-				texturepath: "res://Assets/Floor.png",
+				texturepath: "res://Assets/Tiles/Desert/Ground/Ground.png",
 				canwalk: true
 				),
 
 			[Tile.Wall] = new _tilePaths (
-				texturepath: "res://Assets/Wall.png",
+				texturepath: "res://Assets/Tiles/Desert/Walls/Wall.png",
                 canwalk: false
                 ),
 		};

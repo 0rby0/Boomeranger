@@ -42,15 +42,12 @@ namespace Boomeranger
 			}
 
 			// Place the player in the world at 0,0
-			CharacterBody2D creature = (CharacterBody2D)(GD.Load<PackedScene>("res://Objects/Bodies/CreatureBody.tscn")).Instantiate();
+			CharacterBody2D playerBody = (CharacterBody2D)(GD.Load<PackedScene>("res://Objects/Bodies/CreatureBody.tscn")).Instantiate();
 			BoomerangerController playerController = new BoomerangerController();
-			((CreatureBody)creature).SetController(playerController);
+			((CreatureBody)playerBody).SetController(playerController);
 
-            Sprite2D sprite = creature.GetNode<Sprite2D>("TEMP Sprite");
-            sprite.Texture = GD.Load<Texture2D>("res://Assets/Boomeranger - Clothed.png");
-            
-			parent.CallDeferred("add_child", creature);
-			creature.GetNode<Camera2D>("Creature Camera").CallDeferred("make_current");
+			parent.CallDeferred("add_child", playerBody);
+			playerBody.GetNode<Camera2D>("Creature Camera").CallDeferred("make_current");
 		}
 
 	}

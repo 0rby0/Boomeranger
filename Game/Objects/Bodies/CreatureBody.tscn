@@ -3,14 +3,13 @@
 [ext_resource type="Script" uid="uid://bqakx5ymjwld2" path="res://Objects/Bodies/CreatureBody.cs" id="1_bnrpn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8aom2"]
-size = Vector2(68.95, 75)
 
 [node name="Creature Body" type="CharacterBody2D" unique_id=832408392]
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_bnrpn")
 
-[node name="TEMP Sprite" type="Sprite2D" parent="." unique_id=2116568951]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2116568951]
 
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1032421734]
 shape = SubResource("RectangleShape2D_8aom2")
