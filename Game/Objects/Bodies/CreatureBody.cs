@@ -1,4 +1,5 @@
 using Godot;
+using System.Linq;
 
 namespace Boomeranger
 {
@@ -7,20 +8,21 @@ namespace Boomeranger
 		private bool _isAssigned = false;
 		private float _scaleFactor = 75.0f;
 
-        public override void _Ready()
-        {
-            Sprite2D mainSprite = GetNode<Sprite2D>("Sprite");
+		public override void _Ready()
+		{
+			AnimatedSprite2D mainSprite = GetNode<AnimatedSprite2D>("Sprite");
 
 			RectangleShape2D shape = new RectangleShape2D();
 			GetNode<CollisionShape2D>("Hitbox").Shape = shape;
-
+			
 			// Handle scaling if the main sprite is the only sprite
-			if (mainSprite.Texture != null)
+			Texture2D sprite = mainSprite.SpriteFrames.GetFrameTexture("default", 0);
+			if (sprite != null)
 			{
-				float longestScale = _scaleFactor / (Mathf.Max(mainSprite.Texture.GetWidth(), mainSprite.Texture.GetHeight()));
+				float longestScale = _scaleFactor / (Mathf.Max(sprite.GetWidth(), sprite.GetHeight()));
 				mainSprite.Scale = new Vector2(longestScale, longestScale);
 
-				shape.Size = new Vector2(mainSprite.Texture.GetWidth() * mainSprite.Scale.X, mainSprite.Texture.GetHeight() * mainSprite.Scale.Y);
+				shape.Size = new Vector2(sprite.GetWidth() * mainSprite.Scale.X, sprite.GetHeight() * mainSprite.Scale.Y);
 			}
 			else
 			{
@@ -28,44 +30,41 @@ namespace Boomeranger
 
 				foreach (Node2D child in mainSprite.GetChildren())
 				{
-					if (child is Sprite2D)
-                    {
-						if (((Sprite2D)child).Texture is not null)
-						{
-							totalScale.Y += ((Sprite2D)child).Texture.GetHeight();
-
-							if (totalScale.X < ((Sprite2D)child).Texture.GetWidth())
-							{
-								totalScale.X = ((Sprite2D)child).Texture.GetWidth();
-							}
-						}
-                    }
-					
 					if (child is AnimatedSprite2D)
 					{
-						Texture2D initFrame = ((AnimatedSprite2D)child).SpriteFrames.GetFrameTexture("Idle", 0);
+						AnimatedSprite2D animChild = (AnimatedSprite2D)child;
 
-                        if (initFrame is not null)
-                        {
-                            totalScale.Y += initFrame.GetHeight();
+						if (animChild.SpriteFrames is not null)
+						{
+							string animation = "Idle";
+							if (!animChild.SpriteFrames.GetAnimationNames().Contains(animation))
+							{
+								animation = "default";
+							}
 
-                            if (totalScale.X < initFrame.GetWidth())
-                            {
-                                totalScale.X = (initFrame.GetWidth());
-                            }
-                        }
+							Texture2D initFrame = (animChild.SpriteFrames.GetFrameTexture(animation, 0));
+
+							if (initFrame is not null)
+							{
+								totalScale.Y += initFrame.GetHeight();
+
+								if (totalScale.X < initFrame.GetWidth())
+								{
+									totalScale.X = (initFrame.GetWidth());
+								}
+							}
+						}
 					}
 				}
 
-                float longestScale = _scaleFactor / (Mathf.Max(totalScale.X, totalScale.Y));
-                mainSprite.Scale = new Vector2(longestScale, longestScale);
+				float longestScale = _scaleFactor / (Mathf.Max(totalScale.X, totalScale.Y));
+				mainSprite.Scale = new Vector2(longestScale, longestScale);
 
-                shape.Size = new Vector2(totalScale.X * mainSprite.Scale.X, totalScale.Y * mainSprite.Scale.Y);
-				GD.Print(totalScale.X, " | ", mainSprite.Scale.X, " | ", totalScale.Y, " | ", mainSprite.Scale.Y, " | ", shape.Size);
-            }
-        }
+				shape.Size = new Vector2(totalScale.X * mainSprite.Scale.X, totalScale.Y * mainSprite.Scale.Y);
+			}
+		}
 
-        public void SetController(ControllerBase controller, float entityScale = 75.0f)
+		public void SetController(ControllerBase controller, float entityScale = 75.0f)
 		{
 			if (!_isAssigned)
 			{

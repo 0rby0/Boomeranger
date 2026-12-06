@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://dqcvqhk8mcgtu"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_wbcmx"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_um6h4"]
 
-[node name="Tile" type="Sprite2D" unique_id=1423428696]
-scale = Vector2(0.073, 0.073)
+[node name="Tile" type="AnimatedSprite2D" unique_id=1046718535]
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_wbcmx")
 
 [node name="Hitbox" type="StaticBody2D" parent="." unique_id=772430736]
 collision_layer = 0

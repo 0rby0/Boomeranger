@@ -35,7 +35,7 @@ namespace Boomeranger
 		public override void _Ready()
 		{
 			// Set up sprite parts
-			Sprite2D sprite = _body.GetNode<Sprite2D>("Sprite");
+			AnimatedSprite2D sprite = _body.GetNode<AnimatedSprite2D>("Sprite");
 
 			// Create the animated legs
 			AnimatedSprite2D legSprite = new()
@@ -43,43 +43,53 @@ namespace Boomeranger
 				Position = new Vector2(0.0f, 260.0f)
 			};
 
-			SpriteFrames legAnimations = new();
+			SpriteFrames legAnim = new();
 
-			legAnimations.AddAnimation("Idle");
-			legAnimations.AddFrame("Idle", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/Khaki Shorts/Khaki Shorts - Standing.png"));
+			legAnim.AddAnimation("Idle");
+			legAnim.AddFrame("Idle", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/Khaki Shorts/Khaki Shorts - Standing.png"));
 
-			legAnimations.AddAnimation("Walk");
-            legAnimations.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/Khaki Shorts/Khaki Shorts - Right Foot.png"));
-			legAnimations.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/Khaki Shorts/Khaki Shorts - Standing.png"));
-            legAnimations.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/Khaki Shorts/Khaki Shorts - Left Foot.png"));
-            legAnimations.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/Khaki Shorts/Khaki Shorts - Standing.png"));
+			legAnim.AddAnimation("Walk");
+            legAnim.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/Khaki Shorts/Khaki Shorts - Right Foot.png"));
+			legAnim.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/Khaki Shorts/Khaki Shorts - Standing.png"));
+            legAnim.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/Khaki Shorts/Khaki Shorts - Left Foot.png"));
+            legAnim.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/Khaki Shorts/Khaki Shorts - Standing.png"));
 
-            legSprite.SpriteFrames = legAnimations;
-			legSprite.Animation = "Idle";
+			legSprite.SpriteFrames = legAnim;
 			legSprite.Autoplay = "Idle";
 
 			_legs = legSprite;
 			sprite.AddChild(legSprite);
 
-			Sprite2D backSprite = new()
+
+			AnimatedSprite2D backSprite = new()
 			{
 				Position = new Vector2(0.0f, 30.0f)
 			};
 			sprite.AddChild(backSprite);
 
-			Sprite2D torsoSprite = new()
-			{
-				Position = new Vector2(0.0f, 30.0f),
-				Texture = GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Torsos/Masc/T-Shirt/Red/Red T-Shirt.png")
-			};
-			sprite.AddChild(torsoSprite);
 
-			Sprite2D headSprite = new()
+			AnimatedSprite2D torsoSprite = new()
 			{
-				Position = new Vector2(0.0f, -220.0f),
-				Texture = GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Heads/Bald/Bald.png")
+				Position = new Vector2(0.0f, 30.0f)
 			};
-			sprite.AddChild(headSprite);
+
+			SpriteFrames torsoAnim = new();
+			torsoAnim.AddFrame("default", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Torsos/Masc/T-Shirt/Red/Red T-Shirt.png"));
+
+			torsoSprite.SpriteFrames = torsoAnim;
+            sprite.AddChild(torsoSprite);
+
+			
+			AnimatedSprite2D headSprite = new()
+			{
+				Position = new Vector2(0.0f, -220.0f)
+			};
+
+			SpriteFrames headAnim = new();
+			headAnim.AddFrame("default", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Heads/Bald/Bald.png"));
+
+			headSprite.SpriteFrames = headAnim;
+            sprite.AddChild(headSprite);
 
 
 			// Set the collision layer
@@ -107,6 +117,7 @@ namespace Boomeranger
 			_hand.CallDeferred("add_child", _sprite);
 		}
 
+
 		// Player Input Handling
 		private float _speed = 1.0f;
 		public override void _Process(double delta)
@@ -120,8 +131,10 @@ namespace Boomeranger
 				CreatureBody boomerang = (CreatureBody)GD.Load<PackedScene>("res://Objects/Bodies/CreatureBody.tscn").Instantiate();
 
 				// Set it's sprite to the boomerang
-				Sprite2D sprite = boomerang.GetNode<Sprite2D>("Sprite");
-				sprite.Texture = GD.Load<Texture2D>("res://Assets/Entities/Projectiles/Boomerangs/Concept Boomerang.png");
+				AnimatedSprite2D sprite = boomerang.GetNode<AnimatedSprite2D>("Sprite");
+				SpriteFrames boomerangSprite = new();
+				boomerangSprite.AddFrame("default", GD.Load<Texture2D>("res://Assets/Entities/Projectiles/Boomerangs/Concept Boomerang.png"));
+				sprite.SpriteFrames = boomerangSprite;
 
 				// Place it at the player's hand and then seperate it into the world
 				_hand.CallDeferred("add_child", boomerang);

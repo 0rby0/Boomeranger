@@ -9,21 +9,25 @@ namespace Boomeranger
 	{
 		public MapLoader(Dictionary<Vector2, Tiles.Tile> map, Node parent) 
 		{
-            Node2D mapNode = new Node2D
-            {
-                Name = "Map"
-            };
+			// Create a parent node for the map tiles to live under
+            Node2D mapNode = new Node2D { Name = "Map" };
             parent.CallDeferred("add_child", mapNode);
 
+			// Load each tile from the map
 			foreach (Vector2 position in map.Keys)
 			{
-				Sprite2D tile = (Sprite2D)((PackedScene)GD.Load("res://Objects/Tile/Tile.tscn")).Instantiate();
+				AnimatedSprite2D tile = (AnimatedSprite2D)((PackedScene)GD.Load("res://Objects/Tile/Tile.tscn")).Instantiate();
 
 				tile.Position = new Vector2(position.X * 75, position.Y * 75);
-				tile.Texture = GD.Load<Texture2D>(Tiles.TileDetails[map[position]].texturepath);
-                tile.Scale = new Vector2(75.0f / tile.Texture.GetWidth(), 75.0f / tile.Texture.GetHeight());
 
-				// Get the hitbox shape
+				// Create and set the tile sprite
+				SpriteFrames tileSprite = new();
+				tileSprite.AddFrame("default", GD.Load<Texture2D>(Tiles.TileDetails[map[position]].texturepath));
+                tile.SpriteFrames = tileSprite;
+
+				tile.Scale = new Vector2(75.0f / tileSprite.GetFrameTexture("default", 0).GetWidth(), 75.0f / tileSprite.GetFrameTexture("default", 0).GetHeight());
+				
+				// Get the hitbox and hitbox shape
 				StaticBody2D hitbox = tile.GetNode<StaticBody2D>("Hitbox");
                 CollisionShape2D hitboxShape = hitbox.GetNode<CollisionShape2D>("Shape");
 
@@ -34,9 +38,12 @@ namespace Boomeranger
 				Collision.SetCollisionLayer(hitbox, [Collision.Layer.Obstacle]);
 				Collision.SetCollisionMask(hitbox, [Collision.Layer.Player, Collision.Layer.Creature, Collision.Layer.Projectile]);
 
-				// Create and assign a new shape
-				RectangleShape2D shape = (RectangleShape2D)hitboxShape.Shape;
-				shape.Size = new Vector2(tile.Texture.GetWidth(), tile.Texture.GetHeight());
+                // Create and assign a new shape
+                RectangleShape2D shape = new()
+                {
+                    Size = new Vector2(tileSprite.GetFrameTexture("default", 0).GetWidth(), tileSprite.GetFrameTexture("default", 0).GetHeight())
+                };
+                hitboxShape.Shape = shape;
 
                 mapNode.CallDeferred("add_child", tile);
 			}
