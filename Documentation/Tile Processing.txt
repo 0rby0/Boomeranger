@@ -1,0 +1,17 @@
+
+Map Position (Map file or randomly generated map)
+   L Position
+   L Tile Prefab (Wall, Ground, etc.)
+
+Tile Prefab (Builds)
+   L Tiles
+         L Tile Grid Square Offset (E.g. +1 Tile Y)
+
+Tile
+   L Sprite
+   L Walkable
+   L Collision Directions (Top, Bottom, Left, Right)
+
+Grid Square
+   L Base Tile
+   L Overlay Tile

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0uqxf16qyk2"
-path="res://.godot/imported/Wall.png-8912738aaaf1547a611bd44fa2b75f56.ctex"
+uid="uid://cca8btqetx4hn"
+path="res://.godot/imported/Wall - Base.png-80fb137a6464289a61eb55f9bafb1274.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Tiles/Desert/Walls/Wall.png"
-dest_files=["res://.godot/imported/Wall.png-8912738aaaf1547a611bd44fa2b75f56.ctex"]
+source_file="res://Assets/Tiles/Desert/Walls/Wall - Base.png"
+dest_files=["res://.godot/imported/Wall - Base.png-80fb137a6464289a61eb55f9bafb1274.ctex"]
 
 [params]
 

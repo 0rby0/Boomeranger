@@ -18,7 +18,7 @@ namespace Boomeranger
             Start();
 
             // Load a test map to check if things are working
-            new MapLoader(map: MapParser.Parse("res://Assets/HubWorld.json"), parent: this);
+            new MapLoader(map: MapConductor.ConstructMap(MapParser.Parse("res://Assets/HubWorld.json")), parent: this);
         }
 
         // Creates a global tick update that can be connected to by other objects

@@ -10,7 +10,7 @@ namespace Boomeranger
 {
 	public partial class MapParser : Node
 	{
-		public static Dictionary<Vector2, Tiles.Tile> Parse(string mapPath)
+		public static Dictionary<Vector2, string> Parse(string mapPath)
         {
             if (!FileAccess.FileExists(mapPath))
             {
@@ -25,7 +25,7 @@ namespace Boomeranger
             options.Converters.Add(new Vector2JsonConverter());
             options.Converters.Add(new JsonStringEnumConverter());
 
-            return JsonSerializer.Deserialize<Dictionary<Vector2, Tiles.Tile>>(jsonString, options) ?? [];
+            return JsonSerializer.Deserialize<Dictionary<Vector2, string>>(jsonString, options) ?? [];
         }
 
 	}
