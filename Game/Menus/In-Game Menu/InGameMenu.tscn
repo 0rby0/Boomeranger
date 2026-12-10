@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://8n2up8qavnto"]
+
+[ext_resource type="Texture2D" uid="uid://fsb24egopsex" path="res://Assets/UI/Key Indicators/Standard Roman/Q.png" id="1_e5ntu"]
+[ext_resource type="Texture2D" uid="uid://c6sib2puyjqr6" path="res://Assets/UI/Key Indicators/Standard Roman/E.png" id="2_a2eb6"]
+
+[node name="In-Game Menu" type="CanvasLayer" unique_id=2013393122]
+
+[node name="Menu Navigation" type="VBoxContainer" parent="." unique_id=1699178722]
+offset_right = 1152.0
+offset_bottom = 40.0
+theme_override_constants/separation = 10
+
+[node name="Tab Back" type="Panel" parent="Menu Navigation" unique_id=1498076189]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Tabs" type="HBoxContainer" parent="Menu Navigation/Tab Back" unique_id=1862786056]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 1152.0
+offset_bottom = 35.0
+alignment = 1
+
+[node name="Map Button" type="Button" parent="Menu Navigation/Tab Back/Tabs" unique_id=1837232688]
+custom_minimum_size = Vector2(145, 0)
+layout_mode = 2
+text = "Map"
+
+[node name="Settings Button" type="Button" parent="Menu Navigation/Tab Back/Tabs" unique_id=1469918813]
+custom_minimum_size = Vector2(145, 0)
+layout_mode = 2
+text = "Settings"
+
+[node name="Goals Button" type="Button" parent="Menu Navigation/Tab Back/Tabs" unique_id=1602673177]
+custom_minimum_size = Vector2(145, 0)
+layout_mode = 2
+text = "Goals"
+
+[node name="Upgrades Button" type="Button" parent="Menu Navigation/Tab Back/Tabs" unique_id=304446188]
+custom_minimum_size = Vector2(145, 0)
+layout_mode = 2
+text = "Upgrades"
+
+[node name="Inventory Button" type="Button" parent="Menu Navigation/Tab Back/Tabs" unique_id=519497794]
+custom_minimum_size = Vector2(145, 0)
+layout_mode = 2
+text = "Inventory"
+
+[node name="Guides Button" type="Button" parent="Menu Navigation/Tab Back/Tabs" unique_id=1903896405]
+custom_minimum_size = Vector2(145, 0)
+layout_mode = 2
+text = "Guides"
+
+[node name="Button Hints" type="HBoxContainer" parent="Menu Navigation" unique_id=453486165]
+custom_minimum_size = Vector2(1090, 0)
+custom_maximum_size = Vector2(1090, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Previous" type="HBoxContainer" parent="Menu Navigation/Button Hints" unique_id=1111851663]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Key Image" type="TextureRect" parent="Menu Navigation/Button Hints/Previous" unique_id=1958758528]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("1_e5ntu")
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Menu Navigation/Button Hints/Previous" unique_id=1064314501]
+layout_mode = 2
+text = "Previous"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Next" type="HBoxContainer" parent="Menu Navigation/Button Hints" unique_id=1752788592]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_constants/separation = 10
+
+[node name="Text" type="Label" parent="Menu Navigation/Button Hints/Next" unique_id=1646314315]
+layout_mode = 2
+text = "Next"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Key Image" type="TextureRect" parent="Menu Navigation/Button Hints/Next" unique_id=1690977132]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_a2eb6")

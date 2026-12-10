@@ -1,19 +1,16 @@
-Entity Generation
-	• Projectile Throwing
-		◦ Bullet Shooting
-Intractable Objects
-	• Items
-	• XP
-	• Stations
 Pause Menus
 	• Guides
 	• Upgrade Tree
 	• Goals Menu
 	• Map Menu
 	• Inventory Screen
-Upgrades
-Status Effects
+	• Upgrades
 Main Menu
+Intractable Objects
+	• Items
+	• XP
+	• Stations
+Status Effects
 Trophies
 Cosmetics
 Items
@@ -44,6 +41,9 @@ Entity Controllers 2:
 		◦ Mega-Shark 2
 		◦ Undead Boomeranger
 		◦ Master Boomeranger
+Entity Generation
+	• Projectile Throwing
+		◦ Bullet Shooting
 Entity Generation 2
 	• Entity Spawners
 Run End Screen
