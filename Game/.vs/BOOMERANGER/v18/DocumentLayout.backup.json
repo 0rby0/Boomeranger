@@ -3,12 +3,20 @@
   "WorkspaceRootPath": "E:\\Boomeranger\\Game\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Boomeranger\\Game\\Modules\\Map Loader\\Tile Management\\TilePrefabs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Modules\\Map Loader\\Tile Management\\TilePrefabs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{4E488860-7421-4101-BDC9-A6DABCC2469C}|Boomeranger.csproj|e:\\boomeranger\\game\\modules\\map loader\\tile management\\tiles.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4E488860-7421-4101-BDC9-A6DABCC2469C}|Boomeranger.csproj|solutionrelative:modules\\map loader\\tile management\\tiles.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4E488860-7421-4101-BDC9-A6DABCC2469C}|Boomeranger.csproj|e:\\boomeranger\\game\\modules\\map loader\\map management\\maploader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4E488860-7421-4101-BDC9-A6DABCC2469C}|Boomeranger.csproj|solutionrelative:modules\\map loader\\map management\\maploader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4E488860-7421-4101-BDC9-A6DABCC2469C}|Boomeranger.csproj|e:\\boomeranger\\game\\modules\\map loader\\map management\\mapconductor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4E488860-7421-4101-BDC9-A6DABCC2469C}|Boomeranger.csproj|solutionrelative:modules\\map loader\\map management\\mapconductor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4E488860-7421-4101-BDC9-A6DABCC2469C}|Boomeranger.csproj|e:\\boomeranger\\game\\modules\\map loader\\tile management\\builds.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4E488860-7421-4101-BDC9-A6DABCC2469C}|Boomeranger.csproj|solutionrelative:modules\\map loader\\tile management\\builds.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,28 +30,54 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Tiles.cs",
-              "DocumentMoniker": "E:\\Boomeranger\\Game\\Modules\\Map Loader\\Tile Management\\Tiles.cs",
-              "RelativeDocumentMoniker": "Modules\\Map Loader\\Tile Management\\Tiles.cs",
-              "ToolTip": "E:\\Boomeranger\\Game\\Modules\\Map Loader\\Tile Management\\Tiles.cs",
-              "RelativeToolTip": "Modules\\Map Loader\\Tile Management\\Tiles.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "Builds.cs",
+              "DocumentMoniker": "E:\\Boomeranger\\Game\\Modules\\Map Loader\\Tile Management\\Builds.cs",
+              "RelativeDocumentMoniker": "Modules\\Map Loader\\Tile Management\\Builds.cs",
+              "ToolTip": "E:\\Boomeranger\\Game\\Modules\\Map Loader\\Tile Management\\Builds.cs",
+              "RelativeToolTip": "Modules\\Map Loader\\Tile Management\\Builds.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-07T04:16:21.428Z",
+              "WhenOpened": "2026-12-07T11:05:18.942Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "TilePrefabs.cs",
-              "DocumentMoniker": "E:\\Boomeranger\\Game\\Modules\\Map Loader\\Tile Management\\TilePrefabs.cs",
-              "RelativeDocumentMoniker": "Modules\\Map Loader\\Tile Management\\TilePrefabs.cs",
-              "ToolTip": "E:\\Boomeranger\\Game\\Modules\\Map Loader\\Tile Management\\TilePrefabs.cs",
-              "RelativeToolTip": "Modules\\Map Loader\\Tile Management\\TilePrefabs.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAOAAAAAAAAAA==",
+              "Title": "Tiles.cs",
+              "DocumentMoniker": "E:\\Boomeranger\\Game\\Modules\\Map Loader\\Tile Management\\Tiles.cs",
+              "RelativeDocumentMoniker": "Modules\\Map Loader\\Tile Management\\Tiles.cs",
+              "ToolTip": "E:\\Boomeranger\\Game\\Modules\\Map Loader\\Tile Management\\Tiles.cs",
+              "RelativeToolTip": "Modules\\Map Loader\\Tile Management\\Tiles.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAADEAAAATAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-07T04:15:56.845Z",
+              "WhenOpened": "2026-12-07T11:04:45.845Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MapConductor.cs",
+              "DocumentMoniker": "E:\\Boomeranger\\Game\\Modules\\Map Loader\\Map Management\\MapConductor.cs",
+              "RelativeDocumentMoniker": "Modules\\Map Loader\\Map Management\\MapConductor.cs",
+              "ToolTip": "E:\\Boomeranger\\Game\\Modules\\Map Loader\\Map Management\\MapConductor.cs",
+              "RelativeToolTip": "Modules\\Map Loader\\Map Management\\MapConductor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T10:59:07.819Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MapLoader.cs",
+              "DocumentMoniker": "E:\\Boomeranger\\Game\\Modules\\Map Loader\\Map Management\\MapLoader.cs",
+              "RelativeDocumentMoniker": "Modules\\Map Loader\\Map Management\\MapLoader.cs",
+              "ToolTip": "E:\\Boomeranger\\Game\\Modules\\Map Loader\\Map Management\\MapLoader.cs",
+              "RelativeToolTip": "Modules\\Map Loader\\Map Management\\MapLoader.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAADgAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T10:02:39.542Z",
               "EditorCaption": ""
             }
           ]
