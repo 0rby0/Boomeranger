@@ -21,36 +21,6 @@ offset_right = 1152.0
 offset_bottom = 35.0
 alignment = 1
 
-[node name="Map Button" type="Button" parent="Menu Navigation/Tab Back/Tabs" unique_id=1837232688]
-custom_minimum_size = Vector2(145, 0)
-layout_mode = 2
-text = "Map"
-
-[node name="Settings Button" type="Button" parent="Menu Navigation/Tab Back/Tabs" unique_id=1469918813]
-custom_minimum_size = Vector2(145, 0)
-layout_mode = 2
-text = "Settings"
-
-[node name="Goals Button" type="Button" parent="Menu Navigation/Tab Back/Tabs" unique_id=1602673177]
-custom_minimum_size = Vector2(145, 0)
-layout_mode = 2
-text = "Goals"
-
-[node name="Upgrades Button" type="Button" parent="Menu Navigation/Tab Back/Tabs" unique_id=304446188]
-custom_minimum_size = Vector2(145, 0)
-layout_mode = 2
-text = "Upgrades"
-
-[node name="Inventory Button" type="Button" parent="Menu Navigation/Tab Back/Tabs" unique_id=519497794]
-custom_minimum_size = Vector2(145, 0)
-layout_mode = 2
-text = "Inventory"
-
-[node name="Guides Button" type="Button" parent="Menu Navigation/Tab Back/Tabs" unique_id=1903896405]
-custom_minimum_size = Vector2(145, 0)
-layout_mode = 2
-text = "Guides"
-
 [node name="Button Hints" type="HBoxContainer" parent="Menu Navigation" unique_id=453486165]
 custom_minimum_size = Vector2(1090, 0)
 custom_maximum_size = Vector2(1090, -1)
