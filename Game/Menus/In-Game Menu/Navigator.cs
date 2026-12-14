@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 using System;
 
 namespace Boomeranger
@@ -20,6 +21,11 @@ namespace Boomeranger
 		private _tabs _currentTab = _tabs.Map;
 		private _tabs _previousTab;
 		private _tabs _nextTab;
+
+		private Dictionary<_tabs, string> _tabScenes = new() 
+		{
+			[_tabs.Map] = "res://Menus/In-Game Menu/Map.tscn"
+		};
 
         public override void _Ready()
 		{
@@ -86,6 +92,7 @@ namespace Boomeranger
             Texture2D unselectedTexture = GD.Load<Texture2D>("res://Assets/UI/Buttons/Tab Back.png");
             Texture2D selectedTexture = GD.Load<Texture2D>("res://Assets/UI/Buttons/Tab Back - Selected.png");
 
+			// Go over each tab and set its background accordingly
             foreach (TextureRect tab in tabs.GetChildren())
 			{
 				if (tab.GetChild<Label>(0).Text == _currentTab.ToString())
@@ -118,6 +125,20 @@ namespace Boomeranger
 
 			_previousMenuText.Text = ((_tabs)previousTab).ToString();
 			_nextMenuText.Text = ((_tabs)nextTab).ToString();
+
+			// Remove any extra menus from the overlay
+			foreach (Node child in GetChildren())
+			{
+				if (child.Name != "Menu Navigation")
+				{
+					child.QueueFree();
+				}
+			}
+			// Load and add the corresponding menu if one exists
+			if (_tabScenes.ContainsKey(_currentTab))
+			{
+				AddChild(GD.Load<PackedScene>(_tabScenes[_currentTab]).Instantiate());
+			}
 		}
 
         public override void _Process(double delta)

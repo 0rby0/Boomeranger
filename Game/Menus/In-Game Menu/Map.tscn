@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://1gjxlwdc2to6"]
+
+[ext_resource type="Script" uid="uid://bb7p5iqskhoo4" path="res://Menus/In-Game Menu/Map.cs" id="1_rky4w"]
+[ext_resource type="Texture2D" uid="uid://c1eyuyof6cfs4" path="res://Assets/UI/Map Icons/Player - White.png" id="1_v44ie"]
+[ext_resource type="Texture2D" uid="uid://hsd174g5jy8d" path="res://Assets/UI/Map Icons/Chest - White.png" id="2_8aaor"]
+[ext_resource type="Texture2D" uid="uid://bm32d8hsc8mth" path="res://Assets/UI/Map Icons/Shop - White.png" id="3_rky4w"]
+[ext_resource type="Texture2D" uid="uid://dsl1ci7l2gtne" path="res://Assets/UI/Map Icons/Boss - White.png" id="4_y7fws"]
+[ext_resource type="Texture2D" uid="uid://cd80ty23wkuwy" path="res://Assets/UI/Map Icons/Magnification Icon.png" id="5_8aaor"]
+
+[node name="Map" type="Node2D" unique_id=1922154526]
+script = ExtResource("1_rky4w")
+
+[node name="Legend" type="Panel" parent="." unique_id=2002890653]
+offset_left = 1135.0
+offset_top = 529.0
+offset_right = 1265.0
+offset_bottom = 704.0
+
+[node name="Items" type="VBoxContainer" parent="Legend" unique_id=666106754]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 131.0
+offset_bottom = 176.0
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Player" type="HBoxContainer" parent="Legend/Items" unique_id=860143378]
+layout_mode = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Legend/Items/Player" unique_id=862362913]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("1_v44ie")
+
+[node name="Text" type="Label" parent="Legend/Items/Player" unique_id=649142434]
+layout_mode = 2
+text = "Player"
+
+[node name="Chest" type="HBoxContainer" parent="Legend/Items" unique_id=1062881643]
+layout_mode = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Legend/Items/Chest" unique_id=2055919289]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("2_8aaor")
+
+[node name="Text" type="Label" parent="Legend/Items/Chest" unique_id=1137413630]
+layout_mode = 2
+text = "Chest"
+
+[node name="Shop" type="HBoxContainer" parent="Legend/Items" unique_id=1189412711]
+layout_mode = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Legend/Items/Shop" unique_id=1637767827]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("3_rky4w")
+
+[node name="Text" type="Label" parent="Legend/Items/Shop" unique_id=1316170376]
+layout_mode = 2
+text = "Shop"
+
+[node name="Boss" type="HBoxContainer" parent="Legend/Items" unique_id=2024513707]
+layout_mode = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Legend/Items/Boss" unique_id=330095115]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("4_y7fws")
+
+[node name="Text" type="Label" parent="Legend/Items/Boss" unique_id=787841141]
+layout_mode = 2
+text = "Boss"
+
+[node name="Position Information" type="VBoxContainer" parent="." unique_id=726298333]
+offset_left = 15.0
+offset_top = 590.0
+offset_right = 200.0
+offset_bottom = 704.99994
+theme_override_constants/separation = 14
+alignment = 2
+
+[node name="Zoom" type="HBoxContainer" parent="Position Information" unique_id=1568515260]
+layout_mode = 2
+
+[node name="Zoom Icon" type="TextureRect" parent="Position Information/Zoom" unique_id=2015308413]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("5_8aaor")
+
+[node name="Zoom Text" type="Label" parent="Position Information/Zoom" unique_id=1030076957]
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="Position" type="Label" parent="Position Information" unique_id=1481777262]
+layout_mode = 2
+text = "0, 0 | 0, 0 | 0, 0"

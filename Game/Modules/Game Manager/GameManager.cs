@@ -15,6 +15,9 @@ namespace Boomeranger
 		private State _currentState = State.Play;
 		public State CurrentState { get => _currentState; }
 
+		private Node _menu;
+		private Node _pause;
+
 		// Create a globally accessible connection for other objects which use game tick
 		public static GameManager Connection = null;
 		
@@ -36,9 +39,6 @@ namespace Boomeranger
 
 			// Load the keyboard and mouse input library
 			ButtonLibrary.ChangeInputSet("res://Input Sets/Keyboard+Mouse.json");
-
-			// Load the In-Game Menu for testing
-			AddChild(GD.Load<PackedScene>("res://Menus/In-Game Menu/InGameMenu.tscn").Instantiate());
 		}
 
 		// Creates a global tick update that can be connected to by other objects
@@ -56,7 +56,10 @@ namespace Boomeranger
 					if (@event.IsActionPressed("In Game Menu"))
 					{
 						_currentState = State.Menu;
-					}
+
+						_menu = GD.Load<PackedScene>("res://Menus/In-Game Menu/InGameMenu.tscn").Instantiate();
+                        AddChild(_menu);
+                    }
 					else if (@event.IsActionPressed("Pause Menu"))
 					{
 						_currentState = State.Pause;
@@ -75,6 +78,7 @@ namespace Boomeranger
 				case State.Menu:
                     if (@event.IsActionPressed("Exit Menu"))
                     {
+						_menu.QueueFree();
 						_currentState = State.Play;
                     }
 

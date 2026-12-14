@@ -81,6 +81,7 @@ namespace Boomeranger
 		private void CreatePlayer(Node parent)
 		{
 			CharacterBody2D playerBody = (CharacterBody2D)(GD.Load<PackedScene>("res://Objects/Bodies/CreatureBody.tscn")).Instantiate();
+			playerBody.Name = "Primary Player";
 			BoomerangerController playerController = new BoomerangerController();
 			((CreatureBody)playerBody).SetController(playerController);
 
