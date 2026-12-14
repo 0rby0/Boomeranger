@@ -120,7 +120,7 @@ namespace Boomeranger
 
 		// Player Input Handling
 		private float _speed = 1.0f;
-		public override void _Process(double delta)
+		internal override void Control()
 		{
 			bool walking = false;
 

@@ -47,7 +47,7 @@ namespace Boomeranger
             _sprite = _body.GetNode<AnimatedSprite2D>("Sprite");
         }
         
-        public override void _Process(double delta)
+        internal override void Control()
         {
             _sprite.Rotation += 0.1f;
 
