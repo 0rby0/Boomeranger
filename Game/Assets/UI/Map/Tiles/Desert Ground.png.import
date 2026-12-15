@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cd80ty23wkuwy"
-path="res://.godot/imported/Magnification Icon.png-be2ad522d906acbf75375d257c9b98ae.ctex"
+uid="uid://chfxv81324g2t"
+path="res://.godot/imported/Desert Ground.png-bbd1fcf5c46ee190096e30819fcf83ba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/Map Icons/Magnification Icon.png"
-dest_files=["res://.godot/imported/Magnification Icon.png-be2ad522d906acbf75375d257c9b98ae.ctex"]
+source_file="res://Assets/UI/Map/Tiles/Desert Ground.png"
+dest_files=["res://.godot/imported/Desert Ground.png-bbd1fcf5c46ee190096e30819fcf83ba.ctex"]
 
 [params]
 

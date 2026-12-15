@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://1gjxlwdc2to6"]
+
+[ext_resource type="Script" uid="uid://bb7p5iqskhoo4" path="res://Menus/In-Game Menu/Map/Map.cs" id="1_018vu"]
+[ext_resource type="Texture2D" uid="uid://c1eyuyof6cfs4" path="res://Assets/UI/Map/Icons/Player - White.png" id="2_kp205"]
+[ext_resource type="Texture2D" uid="uid://hsd174g5jy8d" path="res://Assets/UI/Map/Icons/Chest - White.png" id="3_pcbhy"]
+[ext_resource type="Texture2D" uid="uid://bm32d8hsc8mth" path="res://Assets/UI/Map/Icons/Shop - White.png" id="4_wa4m0"]
+[ext_resource type="Texture2D" uid="uid://dsl1ci7l2gtne" path="res://Assets/UI/Map/Icons/Boss - White.png" id="5_kp5xm"]
+[ext_resource type="Texture2D" uid="uid://cd80ty23wkuwy" path="res://Assets/UI/Map/Icons/Magnification Icon.png" id="6_yt1uj"]
+[ext_resource type="Script" uid="uid://ccfogg76kixlt" path="res://Menus/In-Game Menu/Map/MapCamera.cs" id="7_muf1s"]
+
+[node name="Map" type="Node2D" unique_id=1922154526]
+script = ExtResource("1_018vu")
+
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=1702883017]
+layer = 3
+
+[node name="Legend" type="Panel" parent="Overlay" unique_id=2002890653]
+offset_left = 1135.0
+offset_top = 529.0
+offset_right = 1265.0
+offset_bottom = 704.0
+
+[node name="Items" type="VBoxContainer" parent="Overlay/Legend" unique_id=666106754]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 131.0
+offset_bottom = 176.0
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Player" type="HBoxContainer" parent="Overlay/Legend/Items" unique_id=860143378]
+layout_mode = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Overlay/Legend/Items/Player" unique_id=862362913]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("2_kp205")
+
+[node name="Text" type="Label" parent="Overlay/Legend/Items/Player" unique_id=649142434]
+layout_mode = 2
+text = "Player"
+
+[node name="Chest" type="HBoxContainer" parent="Overlay/Legend/Items" unique_id=1062881643]
+layout_mode = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Overlay/Legend/Items/Chest" unique_id=2055919289]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("3_pcbhy")
+
+[node name="Text" type="Label" parent="Overlay/Legend/Items/Chest" unique_id=1137413630]
+layout_mode = 2
+text = "Chest"
+
+[node name="Shop" type="HBoxContainer" parent="Overlay/Legend/Items" unique_id=1189412711]
+layout_mode = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Overlay/Legend/Items/Shop" unique_id=1637767827]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("4_wa4m0")
+
+[node name="Text" type="Label" parent="Overlay/Legend/Items/Shop" unique_id=1316170376]
+layout_mode = 2
+text = "Shop"
+
+[node name="Boss" type="HBoxContainer" parent="Overlay/Legend/Items" unique_id=2024513707]
+layout_mode = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Overlay/Legend/Items/Boss" unique_id=330095115]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("5_kp5xm")
+
+[node name="Text" type="Label" parent="Overlay/Legend/Items/Boss" unique_id=787841141]
+layout_mode = 2
+text = "Boss"
+
+[node name="Position Information" type="VBoxContainer" parent="Overlay" unique_id=726298333]
+offset_left = 15.0
+offset_top = 590.0
+offset_right = 200.0
+offset_bottom = 704.99994
+theme_override_constants/separation = 14
+alignment = 2
+
+[node name="Zoom" type="HBoxContainer" parent="Overlay/Position Information" unique_id=1568515260]
+layout_mode = 2
+
+[node name="Zoom Icon" type="TextureRect" parent="Overlay/Position Information/Zoom" unique_id=2015308413]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("6_yt1uj")
+
+[node name="Zoom Text" type="Label" parent="Overlay/Position Information/Zoom" unique_id=1030076957]
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="Position" type="Label" parent="Overlay/Position Information" unique_id=1481777262]
+layout_mode = 2
+text = "0, 0 | 0, 0 | 0, 0"
+
+[node name="Map Camera" type="Camera2D" parent="." unique_id=2044804779]
+script = ExtResource("7_muf1s")
+
+[node name="Gameplay Cover" type="CanvasLayer" parent="." unique_id=411582082]
+layer = 0
+
+[node name="Map Background Colour" type="ColorRect" parent="Gameplay Cover" unique_id=24786062]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.05882353, 0.05882353, 0.05882353, 1)
+
+[node name="Map Tiles" type="Node2D" parent="." unique_id=818100015]

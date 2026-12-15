@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1eyuyof6cfs4"
-path="res://.godot/imported/Player - White.png-63b66c42e1e6b4e9399ec5ac0a933fcd.ctex"
+uid="uid://bp0vr8d632s2a"
+path="res://.godot/imported/Desert Wall.png-819eccf2650336895bdec1e5a48ee171.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/Map Icons/Player - White.png"
-dest_files=["res://.godot/imported/Player - White.png-63b66c42e1e6b4e9399ec5ac0a933fcd.ctex"]
+source_file="res://Assets/UI/Map/Tiles/Desert Wall.png"
+dest_files=["res://.godot/imported/Desert Wall.png-819eccf2650336895bdec1e5a48ee171.ctex"]
 
 [params]
 

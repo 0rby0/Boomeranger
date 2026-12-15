@@ -1,0 +1,18 @@
+Tile Base Size = Screen Height / 3 for X and Y
+Zoom Level = The decimal from 0.01 (1%) to 1.0 (100%)
+Tile Zoomed Size = Tile Base Size * Zoom Level
+
+Tiles Across Screen = Screen Width / Tile Zoomed Size
+Tiles Up Screen = Screen Height / Tile Zoomed Size
+
+Current Centre (Or Nearly Centre) Tile = Camera Current Position Rounded
+
+Furthest Left Tile Position = Current Centre Tile - (Tiles Across Screen / 2 (Rounded Down))
+Furthest Right Tile Position = Current Centre Tile + (Tiles Across Screen / 2 (Rounded Down))
+Furthest Up Tile Position = Current Centre Tile - (Tiles Up Screen / 2 (Rounded Down))
+Furthest Down Tile Position = Current Centre Tile + (Tiles Up Screen / 2 (Rounded Down))
+
+Loop over each existing tile each frame and check that its position is within this range
+Delete if out of range, store in temporary list if does.
+
+Then loop over all tiles in the current map from the furthest left + furthest up to furthest right + furthest down tile positions. Create if no tile found in temporary list.

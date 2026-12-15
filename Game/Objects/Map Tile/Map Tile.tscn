@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://2tcbevkny505"]
+
+[ext_resource type="Script" uid="uid://ciw3s6p7cp0tt" path="res://Objects/Map Tile/MapTile.cs" id="1_u8que"]
+
+[node name="Map Tile" type="Sprite2D" unique_id=952525081]
+script = ExtResource("1_u8que")

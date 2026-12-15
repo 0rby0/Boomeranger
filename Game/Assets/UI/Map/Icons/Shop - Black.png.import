@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsl1ci7l2gtne"
-path="res://.godot/imported/Boss - White.png-09e1b9306593dfd16e45c0caccaa0d62.ctex"
+uid="uid://ccvc22whbq3mn"
+path="res://.godot/imported/Shop - Black.png-c4c8c00267fcfc2614108cc3d54deca5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/Map Icons/Boss - White.png"
-dest_files=["res://.godot/imported/Boss - White.png-09e1b9306593dfd16e45c0caccaa0d62.ctex"]
+source_file="res://Assets/UI/Map/Icons/Shop - Black.png"
+dest_files=["res://.godot/imported/Shop - Black.png-c4c8c00267fcfc2614108cc3d54deca5.ctex"]
 
 [params]
 

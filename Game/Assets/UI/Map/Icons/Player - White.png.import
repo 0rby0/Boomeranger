@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hsd174g5jy8d"
-path="res://.godot/imported/Chest - White.png-c056ca19861a0414d94c997b0c9c9be7.ctex"
+uid="uid://c1eyuyof6cfs4"
+path="res://.godot/imported/Player - White.png-7e46512885c962c21cdb0e06ebb6c7ad.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/Map Icons/Chest - White.png"
-dest_files=["res://.godot/imported/Chest - White.png-c056ca19861a0414d94c997b0c9c9be7.ctex"]
+source_file="res://Assets/UI/Map/Icons/Player - White.png"
+dest_files=["res://.godot/imported/Player - White.png-7e46512885c962c21cdb0e06ebb6c7ad.ctex"]
 
 [params]
 
