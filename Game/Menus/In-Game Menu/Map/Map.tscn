@@ -1,12 +1,11 @@
 [gd_scene format=3 uid="uid://1gjxlwdc2to6"]
 
-[ext_resource type="Script" uid="uid://bb7p5iqskhoo4" path="res://Menus/In-Game Menu/Map/Map.cs" id="1_018vu"]
+[ext_resource type="Script" uid="uid://chjg10tq0i3h6" path="res://Menus/In-Game Menu/Map/Map.cs" id="1_018vu"]
 [ext_resource type="Texture2D" uid="uid://c1eyuyof6cfs4" path="res://Assets/UI/Map/Icons/Player - White.png" id="2_kp205"]
 [ext_resource type="Texture2D" uid="uid://hsd174g5jy8d" path="res://Assets/UI/Map/Icons/Chest - White.png" id="3_pcbhy"]
 [ext_resource type="Texture2D" uid="uid://bm32d8hsc8mth" path="res://Assets/UI/Map/Icons/Shop - White.png" id="4_wa4m0"]
 [ext_resource type="Texture2D" uid="uid://dsl1ci7l2gtne" path="res://Assets/UI/Map/Icons/Boss - White.png" id="5_kp5xm"]
 [ext_resource type="Texture2D" uid="uid://cd80ty23wkuwy" path="res://Assets/UI/Map/Icons/Magnification Icon.png" id="6_yt1uj"]
-[ext_resource type="Script" uid="uid://ccfogg76kixlt" path="res://Menus/In-Game Menu/Map/MapCamera.cs" id="7_muf1s"]
 
 [node name="Map" type="Node2D" unique_id=1922154526]
 script = ExtResource("1_018vu")
@@ -112,7 +111,6 @@ layout_mode = 2
 text = "0, 0 | 0, 0 | 0, 0"
 
 [node name="Map Camera" type="Camera2D" parent="." unique_id=2044804779]
-script = ExtResource("7_muf1s")
 
 [node name="Gameplay Cover" type="CanvasLayer" parent="." unique_id=411582082]
 layer = 0
@@ -123,3 +121,4 @@ offset_bottom = 720.0
 color = Color(0.05882353, 0.05882353, 0.05882353, 1)
 
 [node name="Map Tiles" type="Node2D" parent="." unique_id=818100015]
+position = Vector2(640, 360)

@@ -1,126 +1,156 @@
 using Godot;
 using System;
-using System.Collections.Generic;
+using System.IO;
 
 namespace Boomeranger
 {
-	public partial class Map : Node2D
+	public partial class Map : Node
 	{
-		private Label _zoomLevelText;
-		private Label _positionText;
+		// The current tile the camera is focused on
+		private Vector2 _currentTile = new();
+		// The amount that all of the tiles should be offset by, should give smooth movement effect
+		private Vector2 _tileOffset = new();
 
-		private float _baseTileSize;
+		private float _cameraSpeed = 1.0f;
+
 		private int _zoomLevel = 75;
 
-		private Vector2 _playerPosition;
-		public Vector2 CameraPosition;
-		private Vector2 _mousePosition;
+		private Label _zoomLabel;
+		private Label _positionLabel;
 
-		private Camera2D _mapCamera;
-		private Node2D _mapTiles;
+		private int _baseTileSize;
 
-		private PackedScene _tileObject = GD.Load<PackedScene>("res://Objects/Map Tile/Map Tile.tscn");
+		private Node2D _mapNode;
 
+        private PackedScene _tileObject = GD.Load<PackedScene>("res://Objects/Map Tile/Map Tile.tscn");
 
         public override void _Ready()
-        {
-            _mapTiles = GetNode<Node2D>("Map Tiles");
+		{
+			GetNode<Camera2D>("Map Camera").MakeCurrent();
 
-            _baseTileSize = DisplayServer.WindowGetSize().Y / 3;
-			GD.Print(_baseTileSize);
+			_mapNode = GetNode<Node2D>("Map Tiles");
 
-			_mapCamera = GetNode<Camera2D>("Map Camera");
-			_mapCamera.MakeCurrent();
+			_zoomLabel = GetNode<Label>("Overlay/Position Information/Zoom/Zoom Text");
+			_positionLabel = GetNode<Label>("Overlay/Position Information/Position");
 
-			_zoomLevelText = GetNode<Label>("Overlay/Position Information/Zoom/Zoom Text");
-			_positionText = GetNode<Label>("Overlay/Position Information/Position");
-
-			_playerPosition = GetNode<CharacterBody2D>("/root/Game Manager/Primary Player").Position;
+			_baseTileSize = DisplayServer.WindowGetSize().Y / 3;
 		}
 
 		public override void _Process(double delta)
 		{
-			// Handle Zoom Input
-			if (Input.IsActionJustReleased("Zoom In"))
+			HandleMovement();
+			HandleZoom();
+			UpdateOSD();
+		}
+
+		private void UpdateOSD()
+		{
+			_zoomLabel.Text = $"{_zoomLevel}%";
+			_positionLabel.Text = $"P: N/A | C: {_currentTile + (_tileOffset / 10.0f)} | M: N/A";
+		}
+
+		private void HandleZoom()
+		{
+			// Store the current zoom level
+			int previousZoom = _zoomLevel;
+
+			// Update the zoom level if the player has input to do so
+			if (Input.IsActionJustReleased("Zoom In") & _zoomLevel < 100) _zoomLevel++;
+			if (Input.IsActionJustReleased("Zoom Out") & _zoomLevel > 1) _zoomLevel--;
+
+			// Only try to update if the player has zoomed in/out
+			if (previousZoom != _zoomLevel)
 			{
-				if (_zoomLevel < 100) _zoomLevel += 1;
-			}
+				// Update the size of the tiles
+				float currentTileSize = _baseTileSize * ((float)_zoomLevel / 100.0f);
+				
+				// Recalculate the number of tiles that should be on screen
+				int tilesAcross = (int)Math.Ceiling(DisplayServer.WindowGetSize().X / currentTileSize);
+				int tilesUp = (int)Math.Ceiling(DisplayServer.WindowGetSize().Y / currentTileSize);
 
-			if (Input.IsActionJustReleased("Zoom Out"))
-			{
-				if (_zoomLevel > 1) _zoomLevel -= 1;
-			}
-
-			// Tile Rendering Handling
-			float currentTileSize = _baseTileSize * ((float)_zoomLevel / 100.0f);
-
-			int tilesAcross = (int)Math.Ceiling(DisplayServer.WindowGetSize().X / currentTileSize);
-			int tilesUp = (int)Math.Ceiling(DisplayServer.WindowGetSize().Y / currentTileSize);
-
-			Vector2 centerTile = CameraPosition;
-
-			int leftMostPosition = (int)Math.Ceiling(centerTile.X - (tilesAcross / 2.0));
-			int rightMostPosition = (int)Math.Ceiling(centerTile.X + (tilesAcross / 2.0));
-			int topMostPosition = (int)Math.Ceiling(centerTile.Y + (tilesUp / 2.0));
-			int bottomMostPosition = (int)Math.Ceiling(centerTile.Y - (tilesUp / 2.0));
-
-			//GD.Print($"Tile Size: {currentTileSize} | CamX: {centerTile.X} | CamY: {centerTile.Y} | L: {leftMostPosition} | R: {rightMostPosition} | T: {topMostPosition} | B: {bottomMostPosition}");
-
-			// Go over the existing tiles and cull any that should be out of view
-			List<Vector2> existingPositions = [];
-			foreach (Node2D child in _mapTiles.GetChildren())
-			{
-				if (child is MapTile)
+				// Delete any existing tiles
+				foreach (Node child in _mapNode.GetChildren())
 				{
-					MapTile childTile = (MapTile)child;
+					child.QueueFree();
+                }
 
-					if (childTile.TilePosition.X < leftMostPosition ||
-						childTile.TilePosition.X > rightMostPosition ||
-						childTile.TilePosition.Y > topMostPosition ||
-						childTile.TilePosition.Y < bottomMostPosition ||
-						childTile.TileZoom != _zoomLevel)
-					{
-						child.QueueFree();
-					}
-					else
-					{
-						existingPositions.Add(childTile.TilePosition);
-					}
+                // Load in a new lot of tiles
+                for (int xTile = (int)Math.Ceiling(tilesAcross / -2.0m); xTile < (int)Math.Ceiling(tilesAcross / 2.0m); xTile++)
+				{
+					for (int yTile = (int)Math.Ceiling(tilesUp / -2.0m); yTile < (int)Math.Ceiling(tilesUp / 2.0m); yTile++)
+                    {
+                        // Get the tiles offset from the center tile
+                        Vector2 centerOffset = new(xTile, yTile);
+
+                        // Instantiate the stored scene
+                        MapTile tileNode = (MapTile)_tileObject.Instantiate();
+
+						// Tell the tile its current offset and size
+						tileNode.CameraFocus = _currentTile;
+                        tileNode.OffsetFromCenter = centerOffset;
+                        tileNode.TileSize = currentTileSize;
+						tileNode.PositionOffset = _tileOffset;
+
+                        _mapNode.AddChild(tileNode);
+                    }
+				}
+
+            }
+		}
+
+		private void HandleMovement()
+		{
+			if (Input.IsActionPressed("Menu Up"))
+			{
+				_tileOffset.Y += _cameraSpeed;
+
+				if (_tileOffset.Y > 50)
+				{
+					_tileOffset.Y = 0;
+					_currentTile.Y++;
 				}
 			}
 
-			// Go over all tiles and find the ones that need to be created
-			foreach (KeyValuePair<Vector2, string> tile in MapParser.Parse("res://Assets/HubWorld.json"))
+			if (Input.IsActionPressed("Menu Down"))
 			{
-				// Check if the tile is in the cameras view
-				if (tile.Key.X >= leftMostPosition &
-                    tile.Key.X <= rightMostPosition &
-                    tile.Key.Y <= topMostPosition &
-                    tile.Key.Y >= bottomMostPosition)
+				_tileOffset.Y -= _cameraSpeed;
+
+				if (_tileOffset.Y < -50)
 				{
-					// If the tile doesn't already exist, create it
-					if (!existingPositions.Contains(tile.Key))
-                    {
-						// Instantiate the stored scene
-                        MapTile tileNode = (MapTile)_tileObject.Instantiate();
-
-                        tileNode.Texture = GD.Load<Texture2D>("res://Assets/UI/Map/Tiles/Unknown Tile.png");
-                        tileNode.TilePosition = tile.Key;
-                        tileNode.TileZoom = _zoomLevel;
-
-                        Vector2 spriteSize = new Vector2(tileNode.Texture.GetImage().GetWidth(), tileNode.Texture.GetImage().GetHeight());
-                        Scale = new Vector2(currentTileSize / spriteSize.X, currentTileSize / spriteSize.Y);
-
-                        tileNode.Position = tile.Key * currentTileSize;
-
-                        _mapTiles.AddChild(tileNode);
-                    }
-                }
+					_tileOffset.Y = 0;
+					_currentTile.Y--;
+				}
 			}
 
-			// Info Panel Text
-			_zoomLevelText.Text = $"{_zoomLevel}%";
-            _positionText.Text = $"P: {_playerPosition} | C: {CameraPosition} | M: {_mousePosition}";
-		}
+			if (Input.IsActionPressed("Menu Left"))
+			{
+				_tileOffset.X += _cameraSpeed;
+
+				if (_tileOffset.X > 50)
+				{
+					_tileOffset.X = 0;
+					_currentTile.X--;
+				}
+			}
+
+			if (Input.IsActionPressed("Menu Right"))
+			{
+				_tileOffset.X -= _cameraSpeed;
+
+				if (_tileOffset.X < -50)
+				{
+					_tileOffset.X = 0;
+					_currentTile.X++;
+				}
+			}
+
+            // Update the position of each map tile
+            foreach (MapTile child in _mapNode.GetChildren())
+            {
+                child.CameraFocus = _currentTile;
+                child.PositionOffset = _tileOffset;
+            }
+        }
+
 	}
 }
