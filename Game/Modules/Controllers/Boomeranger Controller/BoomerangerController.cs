@@ -28,7 +28,10 @@ namespace Boomeranger
 
 		public int StrengthStat { get => _strength; set => _strength = value; }
 
-		private AnimatedSprite2D _legs;
+        private AnimatedSprite2D _head;
+        private AnimatedSprite2D _torso;
+        private AnimatedSprite2D _back;
+        private AnimatedSprite2D _legs;
 
 		private Marker2D _aimer;
 		private Marker2D _hand;
@@ -40,19 +43,20 @@ namespace Boomeranger
 			// Create the animated legs
 			AnimatedSprite2D legSprite = new()
 			{
-				Position = new Vector2(0.0f, 260.0f)
+				Position = new Vector2(0.0f, 520.0f),
+				Scale = new Vector2(1.2f, 1.2f)
 			};
 
 			SpriteFrames legAnim = new();
 
 			legAnim.AddAnimation("Idle");
-			legAnim.AddFrame("Idle", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/Khaki Shorts/Khaki Shorts - Standing.png"));
+			legAnim.AddFrame("Idle", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/TEMP STANDING.png"));
 
 			legAnim.AddAnimation("Walk");
-            legAnim.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/Khaki Shorts/Khaki Shorts - Right Foot.png"));
-			legAnim.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/Khaki Shorts/Khaki Shorts - Standing.png"));
-            legAnim.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/Khaki Shorts/Khaki Shorts - Left Foot.png"));
-            legAnim.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/Khaki Shorts/Khaki Shorts - Standing.png"));
+            legAnim.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/TEMP LEFT LEG.png"));
+			legAnim.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/TEMP STANDING.png"));
+            legAnim.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/TEMP RIGHT LEG.png"));
+            legAnim.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Legs/TEMP STANDING.png"));
 
 			legSprite.SpriteFrames = legAnim;
 			legSprite.Autoplay = "Idle";
@@ -63,32 +67,53 @@ namespace Boomeranger
 
 			AnimatedSprite2D backSprite = new()
 			{
-				Position = new Vector2(0.0f, 30.0f)
-			};
-			sprite.AddChild(backSprite);
+				Position = new Vector2(0.0f, 30.0f),
+                Scale = new Vector2(1.2f, 1.2f)
+            };
+            sprite.AddChild(backSprite);
 
 
 			AnimatedSprite2D torsoSprite = new()
 			{
-				Position = new Vector2(0.0f, 30.0f)
-			};
+				Position = new Vector2(0.0f, 30.0f),
+                Scale = new Vector2(1.2f, 1.2f)
+            };
 
 			SpriteFrames torsoAnim = new();
-			torsoAnim.AddFrame("default", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Torsos/Masc/T-Shirt/Red/Red T-Shirt.png"));
 
-			torsoSprite.SpriteFrames = torsoAnim;
+            torsoAnim.AddAnimation("Idle");
+            torsoAnim.AddFrame("Idle", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Torsos/Masc/TEMP STAND.png"));
+
+            torsoAnim.AddAnimation("Walk");
+            torsoAnim.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Torsos/Masc/TEMP RUN.png"));
+            torsoAnim.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Torsos/Masc/TEMP STAND.png"));
+
+            torsoSprite.SpriteFrames = torsoAnim;
+			torsoSprite.Autoplay = "Idle";
+
+            _torso = torsoSprite;
             sprite.AddChild(torsoSprite);
 
 			
 			AnimatedSprite2D headSprite = new()
 			{
-				Position = new Vector2(0.0f, -220.0f)
-			};
+				Position = new Vector2(0.0f, -470.0f),
+                Scale = new Vector2(1.2f, 1.2f)
+            };
 
 			SpriteFrames headAnim = new();
-			headAnim.AddFrame("default", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Heads/Bald/Bald.png"));
 
-			headSprite.SpriteFrames = headAnim;
+            headAnim.AddAnimation("Idle");
+            headAnim.AddFrame("Idle", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Heads/TEMP STAND.png"));
+
+            headAnim.AddAnimation("Walk");
+            headAnim.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Heads/TEMP RUN.png"));
+            headAnim.AddFrame("Walk", GD.Load<Texture2D>("res://Assets/Entities/Boomeranger/Heads/TEMP STAND.png"));
+
+            headSprite.SpriteFrames = headAnim;
+			headSprite.Autoplay = "Idle";
+
+			_head = headSprite;
             sprite.AddChild(headSprite);
 
 
@@ -178,11 +203,15 @@ namespace Boomeranger
 
 			if (walking)
 			{
+				_head.Animation = "Walk";
+				_torso.Animation = "Walk";
 				_legs.Animation = "Walk";
 			}
 			else
-			{
-				_legs.Animation = "Idle";
+            {
+                _head.Animation = "Idle";
+                _torso.Animation = "Idle";
+                _legs.Animation = "Idle";
 			}
 
 			_body.MoveAndCollide(velocity);
