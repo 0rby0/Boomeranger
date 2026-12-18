@@ -30,8 +30,8 @@ namespace Boomeranger
 
         public override void _Ready()
 		{
-            _previousMenuText = GetNode<Label>("Menu Navigation/Button Hints/Previous/Text");
-			_nextMenuText = GetNode<Label>("Menu Navigation/Button Hints/Next/Text");
+            _previousMenuText = GetNode<Label>("Menu Navigation/Navigation Buttons/Button Hints/Previous/Text");
+			_nextMenuText = GetNode<Label>("Menu Navigation/Navigation Buttons/Button Hints/Next/Text");
 
 			LoadTabs();
 
@@ -42,7 +42,7 @@ namespace Boomeranger
 		private void LoadTabs()
 		{
 			// Get and clear the tab aligner
-			HBoxContainer tabs = GetNode<HBoxContainer>("Menu Navigation/Tab Back/Tabs");
+			HBoxContainer tabs = GetNode<HBoxContainer>("Menu Navigation/Navigation Buttons/Tabs");
 			foreach (Node child in tabs.GetChildren())
 			{
 				child.QueueFree();
@@ -79,8 +79,8 @@ namespace Boomeranger
 
 		public void UpdateButtons()
 		{
-            TextureRect previousMenuIcon = GetNode<TextureRect>("Menu Navigation/Button Hints/Previous/Key Image");
-            TextureRect nextMenuIcon = GetNode<TextureRect>("Menu Navigation/Button Hints/Next/Key Image");
+            TextureRect previousMenuIcon = GetNode<TextureRect>("Menu Navigation/Navigation Buttons/Button Hints/Previous/Key Image");
+            TextureRect nextMenuIcon = GetNode<TextureRect>("Menu Navigation/Navigation Buttons/Button Hints/Next/Key Image");
 
             previousMenuIcon.Texture = GD.Load<Texture2D>(ButtonLibrary.ButtonIcons[Keybinder._defaultKeybinds["MENU_PREV"]]);
             nextMenuIcon.Texture = GD.Load<Texture2D>(ButtonLibrary.ButtonIcons[Keybinder._defaultKeybinds["MENU_NEXT"]]);
@@ -89,7 +89,7 @@ namespace Boomeranger
 		public void UpdateTab()
         {
 			// Get the tab parent and load the selected and unselected tab background
-            HBoxContainer tabs = GetNode<HBoxContainer>("Menu Navigation/Tab Back/Tabs");
+            HBoxContainer tabs = GetNode<HBoxContainer>("Menu Navigation/Navigation Buttons/Tabs");
             Texture2D unselectedTexture = GD.Load<Texture2D>("res://Assets/UI/Buttons/Tab Back.png");
             Texture2D selectedTexture = GD.Load<Texture2D>("res://Assets/UI/Buttons/Tab Back - Selected.png");
 

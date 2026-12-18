@@ -1,62 +1,71 @@
 [gd_scene format=3 uid="uid://8n2up8qavnto"]
 
 [ext_resource type="Script" uid="uid://8kdwjkwebfqt" path="res://Menus/In-Game Menu/Navigator.cs" id="1_lgr4c"]
+[ext_resource type="Texture2D" uid="uid://cwuc8txh5txj4" path="res://Assets/UI/Buttons/Navigation Bar.png" id="2_e5ntu"]
 
 [node name="In-Game Menu" type="CanvasLayer" unique_id=2013393122]
 script = ExtResource("1_lgr4c")
 
-[node name="Menu Navigation" type="VBoxContainer" parent="." unique_id=1699178722]
+[node name="Menu Navigation" type="Control" parent="." unique_id=1571294432]
 z_index = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Navigation Bar Back" type="TextureRect" parent="Menu Navigation" unique_id=1818665315]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 100.0
+texture = ExtResource("2_e5ntu")
+expand_mode = 1
+
+[node name="Navigation Buttons" type="VBoxContainer" parent="Menu Navigation" unique_id=1699178722]
+z_index = 1
+layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 73.0
 theme_override_constants/separation = 10
 
-[node name="Tab Back" type="Panel" parent="Menu Navigation" unique_id=1498076189]
-custom_minimum_size = Vector2(0, 40)
+[node name="Tabs" type="HBoxContainer" parent="Menu Navigation/Navigation Buttons" unique_id=1862786056]
 layout_mode = 2
-
-[node name="Tabs" type="HBoxContainer" parent="Menu Navigation/Tab Back" unique_id=1862786056]
-layout_mode = 0
-offset_top = 4.0
-offset_right = 1152.0
-offset_bottom = 35.0
 alignment = 1
 
-[node name="Button Hints" type="HBoxContainer" parent="Menu Navigation" unique_id=453486165]
+[node name="Button Hints" type="HBoxContainer" parent="Menu Navigation/Navigation Buttons" unique_id=453486165]
 custom_minimum_size = Vector2(1190, 0)
 custom_maximum_size = Vector2(1190, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="Previous" type="HBoxContainer" parent="Menu Navigation/Button Hints" unique_id=1111851663]
+[node name="Previous" type="HBoxContainer" parent="Menu Navigation/Navigation Buttons/Button Hints" unique_id=1111851663]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Key Image" type="TextureRect" parent="Menu Navigation/Button Hints/Previous" unique_id=1958758528]
+[node name="Key Image" type="TextureRect" parent="Menu Navigation/Navigation Buttons/Button Hints/Previous" unique_id=1958758528]
 custom_minimum_size = Vector2(20, 20)
 custom_maximum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_vertical = 4
 stretch_mode = 5
 
-[node name="Text" type="Label" parent="Menu Navigation/Button Hints/Previous" unique_id=1064314501]
+[node name="Text" type="Label" parent="Menu Navigation/Navigation Buttons/Button Hints/Previous" unique_id=1064314501]
 layout_mode = 2
 text = "Previous"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Next" type="HBoxContainer" parent="Menu Navigation/Button Hints" unique_id=1752788592]
+[node name="Next" type="HBoxContainer" parent="Menu Navigation/Navigation Buttons/Button Hints" unique_id=1752788592]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_constants/separation = 10
 
-[node name="Text" type="Label" parent="Menu Navigation/Button Hints/Next" unique_id=1646314315]
+[node name="Text" type="Label" parent="Menu Navigation/Navigation Buttons/Button Hints/Next" unique_id=1646314315]
 layout_mode = 2
 text = "Next"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Key Image" type="TextureRect" parent="Menu Navigation/Button Hints/Next" unique_id=1690977132]
+[node name="Key Image" type="TextureRect" parent="Menu Navigation/Navigation Buttons/Button Hints/Next" unique_id=1690977132]
 custom_minimum_size = Vector2(20, 20)
 custom_maximum_size = Vector2(20, 20)
 layout_mode = 2
