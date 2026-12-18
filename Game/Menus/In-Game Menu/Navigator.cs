@@ -24,8 +24,9 @@ namespace Boomeranger
 
 		private Dictionary<_tabs, string> _tabScenes = new() 
 		{
-			[_tabs.Map] = "res://Menus/In-Game Menu/Map/Map.tscn"
-		};
+			[_tabs.Map] = "res://Menus/In-Game Menu/Map/Map.tscn",
+			[_tabs.Guides] = "res://Menus/In-Game Menu/Guides/Guides.tscn"
+        };
 
         public override void _Ready()
 		{

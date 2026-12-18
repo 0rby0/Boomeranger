@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dsaew4udxnmdf"]
+
+[node name="Guides" type="Control" unique_id=1815814195]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Interface" type="CanvasLayer" parent="." unique_id=1011130048]
+layer = 2
+
+[node name="Main Background" type="ColorRect" parent="Interface" unique_id=1896622771]
+offset_left = 292.0
+offset_top = 106.0
+offset_right = 1200.0
+offset_bottom = 645.0
+color = Color(0.8113208, 0.7248949, 0.4183568, 1)
+
+[node name="Select Background" type="ColorRect" parent="Interface" unique_id=65225159]
+offset_left = 85.0
+offset_top = 106.0
+offset_right = 295.0
+offset_bottom = 646.0
+color = Color(0.47439355, 0.36045402, 0.24933705, 1)
+
+[node name="Columns" type="HBoxContainer" parent="Interface" unique_id=1096465152]
+offset_left = 90.0
+offset_top = 111.0
+offset_right = 1190.0
+offset_bottom = 641.0
+theme_override_constants/separation = 20
+
+[node name="Guide Select" type="ScrollContainer" parent="Interface/Columns" unique_id=2051969809]
+custom_minimum_size = Vector2(200, 530)
+custom_maximum_size = Vector2(200, 530)
+layout_mode = 2
+
+[node name="Guides" type="VBoxContainer" parent="Interface/Columns/Guide Select" unique_id=1618280198]
+custom_minimum_size = Vector2(200, 530)
+layout_mode = 2
+
+[node name="Guide Text" type="VBoxContainer" parent="Interface/Columns" unique_id=1847179503]
+custom_minimum_size = Vector2(600, 530)
+custom_maximum_size = Vector2(600, 530)
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Title" type="Label" parent="Interface/Columns/Guide Text" unique_id=270404463]
+custom_minimum_size = Vector2(0, 35)
+custom_maximum_size = Vector2(-1, 35)
+layout_mode = 2
+resize_font_to_fit = true
+
+[node name="Description" type="RichTextLabel" parent="Interface/Columns/Guide Text" unique_id=1437780276]
+custom_minimum_size = Vector2(600, 450)
+custom_maximum_size = Vector2(600, 450)
+layout_mode = 2
+
+[node name="Guide Image" type="TextureRect" parent="Interface/Columns" unique_id=785102065]
+custom_minimum_size = Vector2(250, 450)
+custom_maximum_size = Vector2(250, 450)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1709906371]
+
+[node name="Background Cover" type="ColorRect" parent="Background" unique_id=266258413]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.92722374, 0.8793415, 0.72219336, 1)
