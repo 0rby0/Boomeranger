@@ -144,8 +144,8 @@ namespace Boomeranger
 
 
 		// Player Input Handling
-		private float _speed = 1.0f;
-		internal override void Control()
+		private float _speed = 240.0f;
+		internal override void Control(double delta)
 		{
 			bool walking = false;
 
@@ -214,7 +214,7 @@ namespace Boomeranger
                 _legs.Animation = "Idle";
 			}
 
-			_body.MoveAndCollide(velocity);
+			_body.MoveAndCollide(velocity * (float)delta);
 		}
 
 	}

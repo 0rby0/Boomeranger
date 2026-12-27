@@ -13,10 +13,10 @@ namespace Boomeranger
             // Only do anything if the game is in the running state
             if (GameManager.Connection.CurrentState != GameManager.State.Play) return;
 
-            Control();
+            Control(delta);
         }
 
-        internal virtual void Control()
+        internal virtual void Control(double delta)
         {
             return;
         }

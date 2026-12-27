@@ -41,17 +41,17 @@ namespace Boomeranger
             Vector2 velNorm = _velocity.Normalized();
 
             // Multiply the entire thing by the speed the bullet should be moving
-            _velocity.X = velNorm.X * _speedMult;
-            _velocity.Y = velNorm.Y * _speedMult;
+            _velocity.X = velNorm.X * _speedMult * 200.0f;
+            _velocity.Y = velNorm.Y * _speedMult * 200.0f;
 
             _sprite = _body.GetNode<AnimatedSprite2D>("Sprite");
         }
         
-        internal override void Control()
+        internal override void Control(double delta)
         {
-            _sprite.Rotation += 0.1f;
+            _sprite.Rotation += 24.0f * (float)delta;
 
-            KinematicCollision2D collision = _body.MoveAndCollide(_velocity);
+            KinematicCollision2D collision = _body.MoveAndCollide(_velocity * (float)delta);
             if (collision is not null)
             {
                 _velocity = _velocity.Bounce(collision.GetNormal());
