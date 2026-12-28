@@ -13,23 +13,23 @@ layer = 2
 
 [node name="Main Background" type="ColorRect" parent="Interface" unique_id=1896622771]
 offset_left = 292.0
-offset_top = 106.0
+offset_top = 142.0
 offset_right = 1200.0
-offset_bottom = 645.0
+offset_bottom = 681.0
 color = Color(0.8113208, 0.7248949, 0.4183568, 1)
 
 [node name="Select Background" type="ColorRect" parent="Interface" unique_id=65225159]
 offset_left = 85.0
-offset_top = 106.0
+offset_top = 142.0
 offset_right = 295.0
-offset_bottom = 646.0
+offset_bottom = 682.0
 color = Color(0.47439355, 0.36045402, 0.24933705, 1)
 
 [node name="Columns" type="HBoxContainer" parent="Interface" unique_id=1096465152]
 offset_left = 90.0
-offset_top = 111.0
+offset_top = 147.0
 offset_right = 1190.0
-offset_bottom = 641.0
+offset_bottom = 677.0
 theme_override_constants/separation = 20
 
 [node name="Guide Select" type="ScrollContainer" parent="Interface/Columns" unique_id=2051969809]

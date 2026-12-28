@@ -18,7 +18,7 @@ namespace Boomeranger
 			Inventory,
 			Guides
 		}
-		private _tabs _currentTab = _tabs.Map;
+		private _tabs _currentTab = _tabs.Goals;
 		private _tabs _previousTab;
 		private _tabs _nextTab;
 

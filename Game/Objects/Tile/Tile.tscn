@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://dqcvqhk8mcgtu"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_wbcmx"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ar5y"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_um6h4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_um6h4"]
 
 [node name="Tile" type="AnimatedSprite2D" unique_id=1046718535]
-sprite_frames = SubResource("SpriteFrames_wbcmx")
+sprite_frames = SubResource("SpriteFrames_5ar5y")
 
 [node name="Overlay Sprite" type="AnimatedSprite2D" parent="." unique_id=1721114322]
 sprite_frames = SubResource("SpriteFrames_um6h4")

@@ -1,6 +1,7 @@
 // This class takes in a map (dictionary of positions and tiles) and creates each tile.
 
 using Godot;
+using System;
 using System.Collections.Generic;
 
 namespace Boomeranger
@@ -13,10 +14,10 @@ namespace Boomeranger
 			Node2D mapNode = new();
 			parent.CallDeferred("add_child", mapNode);
 
-			// Load the tile object with the top and front parts to be used later
+			// Load the tile object to be used later
 			PackedScene loadedTile = (PackedScene)GD.Load("res://Objects/Tile/Tile.tscn");
 
-			// Load each tile from the map
+			// Load each tile from the map data
 			foreach (Vector2 position in map.Keys)
 			{
 				Tiles.Tile baseTile = map[position].BaseTile;
@@ -36,10 +37,10 @@ namespace Boomeranger
 					AnimatedSprite2D overlaySprite = tile.GetNode<AnimatedSprite2D>("Overlay Sprite");
 
 					// Create and set the tile sprite
-                    SpriteFrames overlayTileSprite = new();
-                    overlayTileSprite.AddFrame("default", GD.Load<Texture2D>(Tiles.TileDetails[(Tiles.Tile)overlayTile].spritePath));
-                    overlaySprite.SpriteFrames = overlayTileSprite;
-                }
+					SpriteFrames overlayTileSprite = new();
+					overlayTileSprite.AddFrame("default", GD.Load<Texture2D>(Tiles.TileDetails[(Tiles.Tile)overlayTile].spritePath));
+					overlaySprite.SpriteFrames = overlayTileSprite;
+				}
 				
 				// Scale the tile to fit the grid
 				float spriteWidth = tileSprite.GetFrameTexture("default", 0).GetWidth();
@@ -48,28 +49,28 @@ namespace Boomeranger
 				tile.Scale = new Vector2(75.0f / spriteWidth, 75.0f / spriteHeight);
 				
 				// Get the hitbox and hitbox shape
-				StaticBody2D topHitbox = tile.GetNode<StaticBody2D>("Hitbox");
-				CollisionShape2D topHitboxShape = topHitbox.GetNode<CollisionShape2D>("Shape");
+				StaticBody2D hitbox = tile.GetNode<StaticBody2D>("Hitbox");
+				CollisionShape2D hitboxShape = hitbox.GetNode<CollisionShape2D>("Shape");
 
 				// Create and assign a new shape
-				topHitboxShape.Shape = new RectangleShape2D() { Size = new Vector2(spriteWidth, spriteHeight) };
+				hitboxShape.Shape = new RectangleShape2D() { Size = new Vector2(spriteWidth, spriteHeight) };
 
-                // Set tile walkability based on the topmost tile
-                if (overlayTile is not null)
+				// Set tile walkability based on the topmost tile
+				if (overlayTile is not null)
 				{
-                    topHitboxShape.Disabled = Tiles.TileDetails[(Tiles.Tile)overlayTile].walkable;
+					hitboxShape.Disabled = Tiles.TileDetails[(Tiles.Tile)overlayTile].walkable;
 				}
 				else
-                {
-                    topHitboxShape.Disabled = Tiles.TileDetails[baseTile].walkable;
-                }
+				{
+					hitboxShape.Disabled = Tiles.TileDetails[baseTile].walkable;
+				}
 
 				// Set the collision layers and masks
-				Collision.SetCollisionLayer(topHitbox, [Collision.Layer.Obstacle]);
-				Collision.SetCollisionMask(topHitbox, [Collision.Layer.Player, Collision.Layer.Creature, Collision.Layer.Projectile]);
+				Collision.SetCollisionLayer(hitbox, [Collision.Layer.Obstacle]);
+				Collision.SetCollisionMask(hitbox, [Collision.Layer.Player, Collision.Layer.Creature, Collision.Layer.Projectile]);
 
 				// Place the tile
-				tile.Position = new Vector2(position.X * 75.0f, position.Y * 75);
+				tile.Position = new Vector2(position.X * 75.0f, position.Y * 75.0f);
 
 				mapNode.AddChild(tile);
 			}
@@ -80,10 +81,10 @@ namespace Boomeranger
 		// Place the player in the world at 0,0
 		private void CreatePlayer(Node parent)
 		{
-			CharacterBody2D playerBody = (CharacterBody2D)(GD.Load<PackedScene>("res://Objects/Bodies/CreatureBody.tscn")).Instantiate();
+			CharacterBody2D playerBody = (CharacterBody2D)(GD.Load<PackedScene>("res://Objects/Entity Body/EntityBody.tscn")).Instantiate();
 			playerBody.Name = "Primary Player";
 			BoomerangerController playerController = new BoomerangerController();
-			((CreatureBody)playerBody).SetController(playerController);
+			((EntityBody)playerBody).SetController(playerController);
 
 			parent.CallDeferred("add_child", playerBody);
 			playerBody.GetNode<Camera2D>("Creature Camera").CallDeferred("make_current");

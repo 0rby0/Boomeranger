@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bt5uxn7cmwen5"]
 
-[ext_resource type="Script" uid="uid://bqakx5ymjwld2" path="res://Objects/Bodies/CreatureBody.cs" id="1_bnrpn"]
+[ext_resource type="Script" uid="uid://bqakx5ymjwld2" path="res://Objects/Entity Body/EntityBody.cs" id="1_bnrpn"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_bnrpn"]
 

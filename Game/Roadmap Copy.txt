@@ -6,6 +6,7 @@ Pause Menus
 	• Inventory Screen
 	• Upgrades
 Main Menu
+
 Intractable Objects
 	• Items
 	• XP

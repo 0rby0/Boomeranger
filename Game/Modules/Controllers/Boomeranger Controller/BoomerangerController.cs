@@ -153,7 +153,7 @@ namespace Boomeranger
 			if (Input.IsActionJustPressed("Fire Projectile"))
 			{
 				// Load a blank creature body
-				CreatureBody boomerang = (CreatureBody)GD.Load<PackedScene>("res://Objects/Bodies/CreatureBody.tscn").Instantiate();
+				EntityBody boomerang = (EntityBody)GD.Load<PackedScene>("res://Objects/Entity Body/EntityBody.tscn").Instantiate();
 
 				// Set it's sprite to the boomerang
 				AnimatedSprite2D sprite = boomerang.GetNode<AnimatedSprite2D>("Sprite");

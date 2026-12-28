@@ -3,7 +3,7 @@ using System.Linq;
 
 namespace Boomeranger
 {
-	public partial class CreatureBody : CharacterBody2D
+	public partial class EntityBody : CharacterBody2D
 	{
 		private bool _isAssigned = false;
 		private float _scaleFactor = 75.0f;
