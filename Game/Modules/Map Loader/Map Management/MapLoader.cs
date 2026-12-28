@@ -1,81 +1,48 @@
-// This class takes in a map (dictionary of positions and tiles) and creates each tile.
-
 using Godot;
-using System;
 using System.Collections.Generic;
 
 namespace Boomeranger
 {
-	public partial class MapLoader : Node
+    /// <summary>
+	/// Takes in a <paramref name="map"/> (a dictionary of positions and <typeparamref name="GridSquare"/>'s) and populates tilemaps for each layer.
+    /// </summary>
+    public partial class MapLoader : Node
 	{
 		public MapLoader(Dictionary<Vector2, GridSquare> map, Node parent) 
 		{
-			// Create a parent node for the map tiles to live under
-			Node2D mapNode = new();
-			parent.CallDeferred("add_child", mapNode);
+			// Create and add a base layer
+			TileMapLayer baseLayer = new()
+			{
+				TileSet = SpriteManager.TileSets["Desert"],
+				Scale = new Vector2(75.0f, 75.0f) / 24.0f
+            };
+			parent.AddChild(baseLayer);
 
-			// Load the tile object to be used later
-			PackedScene loadedTile = (PackedScene)GD.Load("res://Objects/Tile/Tile.tscn");
+			// Create and add an overlay layer
+			TileMapLayer overlayLayer = new()
+			{
+				TileSet = SpriteManager.TileSets["Desert"],
+				Scale = new Vector2(75.0f, 75.0f) / 24.0f
+			};
+			parent.AddChild(overlayLayer);
 
-			// Load each tile from the map data
+			// Loop over each position in the map
 			foreach (Vector2 position in map.Keys)
 			{
+				// Get the base and overlay tile sprite for that position
 				Tiles.Tile baseTile = map[position].BaseTile;
 				Tiles.Tile? overlayTile = map[position].OverlayTile;
 
-				// Instantiate a new copy of the tile scene
-				AnimatedSprite2D tile = (AnimatedSprite2D)loadedTile.Instantiate();
-				
-				// Create and set the tile sprite
-				SpriteFrames tileSprite = new();
-				tileSprite.AddFrame("default", GD.Load<Texture2D>(Tiles.TileDetails[baseTile].spritePath));
-				tile.SpriteFrames = tileSprite;
-
-				// Add the overlay tile if applicable
+				// Load the correct sprites into each tile coordinate
+				baseLayer.SetCell((Vector2I)position, 0, (Vector2I)Tiles.TileDetails[baseTile].spritePos);
 				if (overlayTile is not null)
 				{
-					AnimatedSprite2D overlaySprite = tile.GetNode<AnimatedSprite2D>("Overlay Sprite");
-
-					// Create and set the tile sprite
-					SpriteFrames overlayTileSprite = new();
-					overlayTileSprite.AddFrame("default", GD.Load<Texture2D>(Tiles.TileDetails[(Tiles.Tile)overlayTile].spritePath));
-					overlaySprite.SpriteFrames = overlayTileSprite;
+					Tiles.Tile overlayTileConfirmed = (Tiles.Tile)overlayTile;
+					overlayLayer.SetCell((Vector2I)position, 0, (Vector2I)Tiles.TileDetails[overlayTileConfirmed].spritePos);
 				}
-				
-				// Scale the tile to fit the grid
-				float spriteWidth = tileSprite.GetFrameTexture("default", 0).GetWidth();
-				float spriteHeight = tileSprite.GetFrameTexture("default", 0).GetHeight();
+            }
 
-				tile.Scale = new Vector2(75.0f / spriteWidth, 75.0f / spriteHeight);
-				
-				// Get the hitbox and hitbox shape
-				StaticBody2D hitbox = tile.GetNode<StaticBody2D>("Hitbox");
-				CollisionShape2D hitboxShape = hitbox.GetNode<CollisionShape2D>("Shape");
-
-				// Create and assign a new shape
-				hitboxShape.Shape = new RectangleShape2D() { Size = new Vector2(spriteWidth, spriteHeight) };
-
-				// Set tile walkability based on the topmost tile
-				if (overlayTile is not null)
-				{
-					hitboxShape.Disabled = Tiles.TileDetails[(Tiles.Tile)overlayTile].walkable;
-				}
-				else
-				{
-					hitboxShape.Disabled = Tiles.TileDetails[baseTile].walkable;
-				}
-
-				// Set the collision layers and masks
-				Collision.SetCollisionLayer(hitbox, [Collision.Layer.Obstacle]);
-				Collision.SetCollisionMask(hitbox, [Collision.Layer.Player, Collision.Layer.Creature, Collision.Layer.Projectile]);
-
-				// Place the tile
-				tile.Position = new Vector2(position.X * 75.0f, position.Y * 75.0f);
-
-				mapNode.AddChild(tile);
-			}
-
-			CreatePlayer(parent);
+            CreatePlayer(parent);
 		}
 
 		// Place the player in the world at 0,0

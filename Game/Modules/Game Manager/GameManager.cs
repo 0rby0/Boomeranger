@@ -34,6 +34,9 @@ namespace Boomeranger
 			WaitTime = 1.0 / ticksPerSecond;
 			Start();
 
+			// Load the sprite manager
+			new SpriteManager();
+
 			// Load a test map to check if things are working
 			new MapLoader(map: MapConductor.ConstructMap(MapParser.Parse("res://Assets/HubWorld.json")), parent: this);
 
