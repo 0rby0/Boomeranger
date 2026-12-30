@@ -23,7 +23,11 @@ namespace Boomeranger
 			Right
 		}
 
-		public readonly record struct tileInfo(Vector2 spritePos, bool walkable, List<Direction> collisionDirections);
+		public readonly record struct tileInfo(
+			Vector2 spritePos, 
+			bool walkable, 
+			List<Direction> collisionDirections
+		);
 
 		private static Dictionary<Tile, tileInfo> _tileDetails = new()
 		{
@@ -31,25 +35,25 @@ namespace Boomeranger
 				spritePos: new Vector2(0, 0),
 				walkable: true,
 				collisionDirections: []
-				),
+                ),
 
 			[Tile.WallBase] = new(
 				spritePos: new Vector2(11, 0),
 				walkable: true,
 				collisionDirections: [Direction.Down]
-				),
+                ),
 
 			[Tile.WallFront] = new(
 				spritePos: new Vector2(14, 0),
                 walkable: false,
 				collisionDirections: [Direction.Up, Direction.Left, Direction.Right]
-				),
+                ),
 
 			[Tile.WallTop] = new(
 				spritePos: new Vector2(0, 0),
 				walkable: false,
 				collisionDirections: []
-				), 
+                ),
 		};
 
 		public static Dictionary<Tile, tileInfo> TileDetails { get => _tileDetails; }
