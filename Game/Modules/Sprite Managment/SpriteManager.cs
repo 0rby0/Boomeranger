@@ -35,7 +35,6 @@ namespace Boomeranger
 					{
 						Texture = GD.Load<Texture2D>("res://" + file.Replace("\\", "/")),
 						TextureRegionSize = new Vector2I(_tileSizePixels, _tileSizePixels),
-						Margins = new Vector2I(4, 4),
 						Separation = new Vector2I(1, 1)
 					};
 

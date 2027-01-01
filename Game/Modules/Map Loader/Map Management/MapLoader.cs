@@ -3,10 +3,10 @@ using System.Collections.Generic;
 
 namespace Boomeranger
 {
-    /// <summary>
+	/// <summary>
 	/// Takes in a <paramref name="map"/> (a dictionary of positions and <typeparamref name="GridSquare"/>'s) and populates tilemaps for each layer.
-    /// </summary>
-    public partial class MapLoader : Node
+	/// </summary>
+	public partial class MapLoader : Node
 	{
 		public MapLoader(Dictionary<Vector2, GridSquare> map, Node parent) 
 		{
@@ -16,7 +16,7 @@ namespace Boomeranger
 				TileSet = SpriteManager.TileSets["Desert"],
 				Scale = new Vector2(75.0f, 75.0f) / 24.0f,
 				TextureFilter = CanvasItem.TextureFilterEnum.Nearest
-            };
+			};
 			parent.AddChild(baseLayer);
 
 			// Create and add an overlay layer with decals
@@ -24,21 +24,21 @@ namespace Boomeranger
 			{
 				TileSet = SpriteManager.TileSets["Desert"],
 				Scale = new Vector2(75.0f, 75.0f) / 24.0f,
-                TextureFilter = CanvasItem.TextureFilterEnum.Nearest
-            };
-            parent.AddChild(overlayLayer);
+				TextureFilter = CanvasItem.TextureFilterEnum.Nearest
+			};
+			parent.AddChild(overlayLayer);
 
-            // A reference table for later access to the decal layers
-            Dictionary<Vector2, TileMapLayer> decalLayers = new();
+			// A reference table for later access to the decal layers
+			Dictionary<Vector2, TileMapLayer> decalLayers = new();
 			// Create a new layer for each decal direction to go on
 			foreach (Vector2 direction in Decals.DecalDirections.Keys)
 			{
 				TileMapLayer decalLayer = new()
-                {
-                    TileSet = SpriteManager.TileSets["Desert"],
-                    Scale = new Vector2(75.0f, 75.0f) / 24.0f,
-                    TextureFilter = CanvasItem.TextureFilterEnum.Nearest
-                };
+				{
+					TileSet = SpriteManager.TileSets["Desert"],
+					Scale = new Vector2(75.0f, 75.0f) / 24.0f,
+					TextureFilter = CanvasItem.TextureFilterEnum.Nearest
+				};
 				decalLayers.Add(direction, decalLayer);
 				parent.AddChild(decalLayer);
 			}
@@ -56,52 +56,56 @@ namespace Boomeranger
 				{
 					Tiles.Tile overlayTileConfirmed = (Tiles.Tile)overlayTile;
 					overlayLayer.SetCell((Vector2I)position, 0, (Vector2I)Tiles.TileDetails[overlayTileConfirmed].spritePos);
+				}
 
-                    // Assign the topmost tile type for the checks
-                    Tiles.Tile tileType;
-                    if (map[position].OverlayTile is not null)
+				// Assign the topmost tile type for the checks
+				Tiles.Tile tileType;
+				if (map[position].OverlayTile is not null)
+				{
+					tileType = (Tiles.Tile)map[position].OverlayTile;
+				}
+				else
+				{
+					tileType = map[position].BaseTile;
+				}
+
+				// Check the surrounding tiles to determine decals
+				foreach (Vector2 direction in decalLayers.Keys)
+				{
+					Vector2 checkDirection = position + direction;
+
+                    // Confirm that there is a direction for this tile type and direction
+                    if (Decals.DecalDirections[direction].Keys.Contains(tileType))
                     {
-                        tileType = (Tiles.Tile)map[position].OverlayTile;
-                    }
-                    else
-                    {
-                        tileType = map[position].BaseTile;
-                    }
-
-                    // Check the surrounding tiles to determine decals
-                    foreach (Vector2 direction in decalLayers.Keys)
-					{
-						Vector2 checkDirection = position + direction;
-
-						// Confirm that the tile exists to check
-						if (map.Keys.Contains(checkDirection))
+                        // Confirm that the tile exists to check
+                        if (map.Keys.Contains(checkDirection))
 						{
-							// Confirm that there is a direction for this tile type and direction
-							if (Decals.DecalDirections[direction].Keys.Contains(tileType))
+							// Assign the topmost checking tile type for the checks
+							Tiles.Tile checkingTileType;
+							if (map[checkDirection].OverlayTile is not null)
 							{
-                                // Assign the topmost checking tile type for the checks
-                                Tiles.Tile checkingTileType;
-                                if (map[checkDirection].OverlayTile is not null)
-                                {
-                                    checkingTileType = (Tiles.Tile)map[checkDirection].OverlayTile;
-                                }
-                                else
-                                {
-                                    checkingTileType = map[checkDirection].BaseTile;
-                                }
-
-                                // Apply the decal if this tile does not match the one being checked
-                                if (checkingTileType != tileType)
-								{
-									decalLayers[direction].SetCell((Vector2I)position, 0, (Vector2I)Decals.DecalDirections[direction][tileType]);
-								}
+								checkingTileType = (Tiles.Tile)map[checkDirection].OverlayTile;
 							}
+							else
+							{
+								checkingTileType = map[checkDirection].BaseTile;
+							}
+
+							// Apply the decal if this tile does not match the one being checked
+							if (checkingTileType != tileType)
+							{
+								decalLayers[direction].SetCell((Vector2I)position, 0, (Vector2I)Decals.DecalDirections[direction][tileType]);
+							}
+						}
+						else
+						{
+							decalLayers[direction].SetCell((Vector2I)position, 0, (Vector2I)Decals.DecalDirections[direction][tileType]);
 						}
 					}
 				}
-            }
+			}
 
-            CreatePlayer(parent);
+			CreatePlayer(parent);
 		}
 
 		// Place the player in the world at 0,0
